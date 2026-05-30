@@ -1,0 +1,78 @@
+<!-- =========================================================
+  LINKEDIN INTEGRATSIYASI
+  Tebis.Edu.uz — Admin Panel
+========================================================= -->
+
+<link rel="stylesheet" href="/frontend/admin/pages/cert-linkedin.css">
+
+<section class="linkedin-page" id="linkedinPage">
+
+  <header class="page-header">
+    <div class="icon">in</div>
+    <div>
+      <h1>LinkedIn integratsiyasi</h1>
+      <p>Sertifikatlarni LinkedIn profiliga ulash va ulashni boshqarish</p>
+    </div>
+  </header>
+
+  <!-- MAIN CARD -->
+  <div class="linkedin-card">
+
+    <div class="info-box">
+      <h3>ℹ️ Bu modul nima qiladi?</h3>
+      <ul>
+        <li>Talaba sertifikatini LinkedIn profiliga joylash</li>
+        <li>Credential (ID) orqali tasdiqlash</li>
+        <li>Professional ko‘rinishda ulash</li>
+      </ul>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-grid">
+      <div class="field">
+        <label>Talaba ismi</label>
+        <input type="text" id="liStudent" placeholder="Ism Familiya">
+      </div>
+
+      <div class="field">
+        <label>Kurs nomi</label>
+        <input type="text" id="liCourse" placeholder="Kurs nomi">
+      </div>
+
+      <div class="field">
+        <label>Sertifikat raqami</label>
+        <input type="text" id="liCert" placeholder="CERT-2025-001">
+      </div>
+
+      <div class="field">
+        <label>Berilgan sana</label>
+        <input type="date" id="liDate">
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button class="btn primary" id="btnConnect">
+        🔗 LinkedIn ga ulash
+      </button>
+
+      <button class="btn glass" id="btnPreview">
+        👁 Oldindan ko‘rish
+      </button>
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="preview hidden" id="liPreview">
+      <h3>LinkedIn preview</h3>
+      <div class="preview-card">
+        <strong id="pCourse"></strong>
+        <p id="pStudent"></p>
+        <span id="pCert"></span>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<script src="/frontend/admin/pages/cert-linkedin.js"></script>

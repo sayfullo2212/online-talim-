@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Asosiy — Umumiy ko‘rinish</title>
+
+  <!-- TO‘G‘RI CSS MANZILI -->
+  <link rel="stylesheet" href="/frontend/admin/pages/overview.css">
+</head>
+<body>
+
+<h2>Sayt haqida umumiy ko‘rinish</h2>
+
+<!-- ===== TOOLBAR ===== -->
+<div class="toolbar">
+  <button class="btn primary" data-action="save">💾 Saqlash</button>
+  <button class="btn" data-action="filter">🔍 Filtr</button>
+  <button class="btn" data-action="sort">🔃 Sortirovka</button>
+  <button class="btn" data-action="pdf">📄 PDF</button>
+  <button class="btn" data-action="xls">📊 XLS</button>
+  <button class="btn" data-action="print">🖨 Print</button>
+  <button class="btn" data-action="refresh">🔄 Yangilash</button>
+</div>
+
+<!-- ===== FILTER PANEL ===== -->
+<div class="filter-panel" id="filterPanel">
+  <h3>Sana bo‘yicha filtr</h3>
+
+  <div class="filter-options">
+    <button class="btn small" data-range="7">1 haftalik</button>
+    <button class="btn small" data-range="30">1 oylik</button>
+    <button class="btn small" data-range="365">1 yillik</button>
+  </div>
+
+  <div class="custom-date">
+    <label>Boshlanish sana:</label>
+    <input type="date" id="startDate">
+
+    <label>Tugash sana:</label>
+    <input type="date" id="endDate">
+  </div>
+
+  <div class="filter-actions">
+    <button class="btn primary" id="applyFilter">Filtrni qo‘llash</button>
+    <button class="btn" id="closeFilter">Yopish</button>
+  </div>
+</div>
+
+<!-- ===== SUMMARY CARDS ===== -->
+<div class="overview-cards">
+  <div class="overview-card">👥 Foydalanuvchilar<br><strong>1 248</strong></div>
+  <div class="overview-card">📚 Kurslar<br><strong>86</strong></div>
+  <div class="overview-card">🧪 Testlar<br><strong>412</strong></div>
+  <div class="overview-card">🎓 Sertifikatlar<br><strong>3 412</strong></div>
+  <div class="overview-card">🟢 Online<br><strong>56</strong></div>
+  <div class="overview-card">🔔 Bildirishnomalar<br><strong>128</strong></div>
+</div>
+
+<!-- ===== MODULE STATUS ===== -->
+<h3>Modullar holati</h3>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Modul</th>
+      <th>Status</th>
+      <th>Faollik</th>
+      <th>Oxirgi yangilanish</th>
+    </tr>
+  </thead>
+  <tbody id="moduleTable">
+    <tr data-date="2025-12-23">
+      <td>1</td>
+      <td>Kurslar</td>
+      <td class="ok">Faol</td>
+      <td>Yuqori</td>
+      <td>2025-12-23</td>
+    </tr>
+    <tr data-date="2025-12-20">
+      <td>2</td>
+      <td>Forum</td>
+      <td class="warn">Sinov</td>
+      <td>Past</td>
+      <td>2025-12-20</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ===== JS ===== -->
+<script src="overview.js"></script>
+
+</body>
+</html>

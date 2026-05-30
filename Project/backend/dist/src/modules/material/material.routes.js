@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const material_controller_1 = require("./material.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const role_middleware_1 = require("../../middlewares/role.middleware");
+const upload_middleware_1 = require("../../middlewares/upload.middleware");
+const router = (0, express_1.Router)();
+router.get("/course/:courseId", material_controller_1.getByCourseController);
+router.post("/", auth_middleware_1.manageAuthMiddleware, (0, role_middleware_1.roleMiddleware)("ADMIN", "TEACHER"), upload_middleware_1.uploadMaterial.single("file"), material_controller_1.uploadMaterialController);
+router.delete("/:id", auth_middleware_1.manageAuthMiddleware, (0, role_middleware_1.roleMiddleware)("ADMIN", "TEACHER"), material_controller_1.deleteMaterialController);
+exports.default = router;

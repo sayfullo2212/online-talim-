@@ -1,0 +1,95 @@
+.forum-page{
+background:linear-gradient(135deg, rgba(120, 40, 80, .5) 0%, rgba(100, 30, 60, .4) 100%);
+padding:30px;
+color:#eaf1ff;
+}
+
+.forum-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.forum-actions{
+display:flex;
+gap:10px;
+}
+
+.forum-actions input{
+padding:8px 10px;
+border-radius:8px;
+border:none;
+}
+
+.forum-actions button{
+background:#5c7cfa;
+border:none;
+padding:8px 14px;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+.forum-stats{
+display:flex;
+gap:20px;
+margin-bottom:20px;
+}
+
+.f-card{
+background:rgba(10,20,60,0.6);
+padding:20px;
+border-radius:14px;
+text-align:center;
+min-width:140px;
+}
+
+.f-card h3{
+margin:0;
+font-size:26px;
+}
+
+.forum-table-wrapper{
+background:rgba(10,20,60,0.6);
+border-radius:14px;
+overflow:auto;
+}
+
+.forum-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.forum-table th,
+.forum-table td{
+padding:12px;
+text-align:center;
+}
+
+.forum-table thead{
+background:rgba(255,255,255,0.08);
+}
+
+.forum-table tbody tr:hover{
+background:rgba(255,255,255,0.05);
+}
+
+.status-open{
+color:#00e676;
+}
+
+.status-closed{
+color:#ff5252;
+}
+
+.btn-pin{
+color:#ffc107;
+cursor:pointer;
+}
+
+.btn-delete{
+color:#ff5252;
+cursor:pointer;
+}

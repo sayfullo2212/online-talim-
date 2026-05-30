@@ -1,0 +1,140 @@
+<!-- =========================================================
+  FOYDALANUVCHILAR SONI — HISOBOT
+  Tebis.Edu.uz | Admin Panel
+========================================================= -->
+
+<link rel="stylesheet" href="/frontend/admin/pages/users.css">
+
+<section class="users-report" id="usersReport">
+
+  <header class="page-header">
+    <div class="icon">👥</div>
+    <div>
+      <h1>Foydalanuvchilar soni</h1>
+      <p>Tizimdagi foydalanuvchilar statistikasi va dinamikasi</p>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card info">
+      <span id="totalUsers">0</span>
+      <p>Jami foydalanuvchilar</p>
+    </div>
+    <div class="stat-card success">
+      <span id="activeUsers">0</span>
+      <p>Faol foydalanuvchilar</p>
+    </div>
+    <div class="stat-card danger">
+      <span id="blockedUsers">0</span>
+      <p>Bloklanganlar</p>
+    </div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-panel">
+    <select id="roleFilter">
+      <option value="all">Barcha rollar</option>
+      <option value="student">Talabalar</option>
+      <option value="teacher">O‘qituvchilar</option>
+      <option value="admin">Administratorlar</option>
+    </select>
+
+    <select id="periodFilter">
+      <option value="7">Oxirgi 7 kun</option>
+      <option value="30">Oxirgi 30 kun</option>
+      <option value="365">Oxirgi 1 yil</option>
+    </select>
+
+    <button class="btn primary" id="btnRefresh">
+      🔄 Yangilash
+    </button>
+
+    <button class="btn primary" id="btnAddUser" style="background: linear-gradient(135deg, #10b981, #059669); border-color: #047857; margin-left: auto;">
+      ➕ Yangi foydalanuvchi
+    </button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrapper">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Ism</th>
+          <th>Email</th>
+          <th>Rol</th>
+          <th>Status</th>
+          <th>Ro‘yxatdan o‘tgan sana</th>
+          <th>Amallar</th>
+        </tr>
+      </thead>
+      <tbody id="usersTable">
+        <!-- JS orqali -->
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- ===============================================
+       YANGI FOYDALANUVCHI QO‘SHISH MODALI
+================================================ -->
+<div id="addUserModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>➕ Yangi foydalanuvchi qo‘shish</h3>
+
+    <label>To‘liq ism:</label>
+    <input type="text" id="newUserFullName" required placeholder="Ism Familiya">
+
+    <label>Email (Tizimga kirish uchun):</label>
+    <input type="email" id="newUserEmail" required placeholder="example@online.edu.uz">
+
+    <label>Parol:</label>
+    <input type="password" id="newUserPassword" required placeholder="Min 8 ta belgi" minlength="8">
+
+    <label>Rol:</label>
+    <select id="newUserRole">
+      <option value="STUDENT">Talaba (Student)</option>
+      <option value="TEACHER">O‘qituvchi (Teacher)</option>
+      <option value="ADMIN">Administrator (Admin)</option>
+    </select>
+
+    <div class="modal-actions">
+      <button class="btn success" id="saveUserBtn">Saqlash</button>
+      <button class="btn danger" onclick="closeUserModal()">Bekor qilish</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===============================================
+       FOYDALANUVCHINI TAHRIRLASH MODALI
+================================================ -->
+<div id="editUserModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>✏️ Foydalanuvchini tahrirlash</h3>
+
+    <label>To‘liq ism:</label>
+    <input type="text" id="editUserFullName" required>
+
+    <label>Rol:</label>
+    <select id="editUserRole">
+      <option value="STUDENT">Talaba (Student)</option>
+      <option value="TEACHER">O‘qituvchi (Teacher)</option>
+      <option value="ADMIN">Administrator (Admin)</option>
+    </select>
+
+    <label>Status:</label>
+    <select id="editUserStatus">
+      <option value="active">Faol (Active)</option>
+      <option value="blocked">Bloklangan (Blocked)</option>
+    </select>
+
+    <div class="modal-actions">
+      <button class="btn success" id="updateUserBtn">Yangilash</button>
+      <button class="btn danger" onclick="closeEditUserModal()">Bekor qilish</button>
+    </div>
+  </div>
+</div>
+
+<script src="/frontend/admin/pages/users.js"></script>

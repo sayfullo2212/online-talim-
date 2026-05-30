@@ -1,0 +1,94 @@
+/* =========================================================
+   DASHBOARD — ADMIN PANEL
+   Tebis.Edu.uz
+========================================================= */
+
+.dashboard-page {
+  background: linear-gradient(135deg, rgba(20, 60, 110, .5) 0%, rgba(30, 80, 130, .4) 100%);
+  padding: 30px;
+  color: #eaf1ff;
+  animation: fadeIn .4s ease;
+}
+
+/* HEADER */
+.dashboard-header {
+  margin-bottom: 30px;
+}
+.dashboard-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #6fdcff, #8a7cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.dashboard-header p {
+  opacity: .8;
+  margin-top: 6px;
+}
+
+/* STATS */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 20px;
+  margin-bottom: 35px;
+}
+.stat-card {
+  background: rgba(10,20,60,.65);
+  border-radius: 16px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,0,0,.35);
+  transition: .3s;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+.stat-card span {
+  font-size: 30px;
+  font-weight: 700;
+}
+.stat-card p {
+  opacity: .85;
+  margin-top: 6px;
+}
+
+.stat-info { border-left: 4px solid #40c4ff; }
+.stat-success { border-left: 4px solid #00e676; }
+.stat-warning { border-left: 4px solid #ffc400; }
+.stat-danger { border-left: 4px solid #ff5252; }
+
+/* GRID SECTIONS */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+  gap: 25px;
+}
+
+.panel {
+  background: rgba(10,20,60,.6);
+  border-radius: 16px;
+  padding: 22px;
+}
+.panel h3 {
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ACTIVITY */
+.activity-list li {
+  list-style: none;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  font-size: 14px;
+}
+.activity-list li:last-child {
+  border-bottom: none;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity:0; transform: translateY(10px); }
+  to { opacity:1; transform:none; }
+}

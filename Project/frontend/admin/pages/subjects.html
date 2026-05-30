@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fanlar ro‘yxati | Tebis Admin</title>
+
+  <!-- GLOBAL CSS -->
+  <link rel="stylesheet" href="../style.css">
+
+  <!-- PAGE CSS -->
+  <link rel="stylesheet" href="/frontend/admin/pages/subjects.css">
+</head>
+<body>
+
+<section class="subjects-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>📘 Fanlar ro‘yxati</h1>
+    <p>
+      O‘quv fanlarini boshqarish, tahrirlash va nazorat qilish
+    </p>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+
+    <div class="toolbar-left">
+      <input
+        type="text"
+        id="subjectSearch"
+        placeholder="🔍 Fan nomi yoki kod bo‘yicha qidirish"
+      >
+
+      <select id="subjectCategory">
+        <option value="all">Barcha yo‘nalishlar</option>
+        <option value="IT">IT</option>
+        <option value="Matematika">Matematika</option>
+        <option value="Iqtisod">Iqtisod</option>
+        <option value="Pedagogika">Pedagogika</option>
+      </select>
+
+      <select id="subjectStatus">
+        <option value="all">Barcha statuslar</option>
+        <option value="active">Faol</option>
+        <option value="inactive">Faol emas</option>
+      </select>
+
+      <button id="filterSubjects" class="btn">🔎 Filtrlash</button>
+    </div>
+
+    <div class="toolbar-right">
+      <button class="btn primary" id="addSubjectBtn">➕ Fan qo‘shish</button>
+      <button class="btn" id="exportPdf">📄 PDF</button>
+      <button class="btn" id="exportXls">📊 XLS</button>
+      <button class="btn" id="refreshSubjects">🔄 Yangilash</button>
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Fan nomi</th>
+          <th>Kod</th>
+          <th>Yo‘nalish</th>
+          <th>Kredit</th>
+          <th>Soat</th>
+          <th>Status</th>
+          <th>Amallar</th>
+        </tr>
+      </thead>
+
+      <tbody id="subjectsTable">
+        <!-- JS orqali yuklanadi -->
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- GLOBAL SCRIPT -->
+<script src="../script.js"></script>
+
+<!-- PAGE SCRIPT -->
+<script src="/frontend/admin/pages/subjects.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+Server 5000-portda ishlayapti
+[0mGET /api/health [32m200[0m 8.010 ms - 130[0m
+[0mGET /admin/login.html [32m200[0m 2.766 ms - 4370[0m
+[0mGET /admin/index.html [32m200[0m 0.633 ms - 10563[0m
+[0mGET /admin/manage/index.html [32m200[0m 0.529 ms - 10409[0m
+[0mGET /admin/pages/course-materials.html [32m200[0m 0.555 ms - 3659[0m
+[0mGET /admin/pages/courses-stats.html [32m200[0m 0.382 ms - 1893[0m
+[0mPOST /api/auth/login [32m200[0m 244.615 ms - 546[0m
+[0mPOST /api/auth/login [32m200[0m 238.492 ms - 559[0m
+[0mPOST /api/auth/login [32m200[0m 229.465 ms - 561[0m
+[0mGET /api/public/courses [32m200[0m 1.966 ms - 2614[0m
+[0mGET /api/courses/my [32m200[0m 2.911 ms - 892[0m
+[0mGET /api/courses/my [32m200[0m 1.426 ms - 1317[0m
+[0mGET /api/stats/reports [32m200[0m 2.668 ms - 2000[0m
+[0mGET /api/users [32m200[0m 1.245 ms - 956[0m

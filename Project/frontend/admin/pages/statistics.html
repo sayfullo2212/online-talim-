@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Statistika paneli</title>
+
+  <!-- Umumiy admin style -->
+  <link rel="stylesheet" href="/frontend/admin/pages/statistics.css">
+
+  <!-- Statistika paneliga xos style -->
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<section class="page-container">
+
+  <!-- ===== SAHIFA SARLAVHASI ===== -->
+  <div class="page-header">
+    <h2>📊 Statistika paneli</h2>
+    <p>Tizim bo‘yicha umumiy va batafsil statistik ko‘rsatkichlar</p>
+  </div>
+
+  <!-- ===== FILTR VA AMALLAR ===== -->
+  <div class="toolbar">
+    <div class="filters">
+      <select id="periodFilter">
+        <option value="week">Oxirgi 7 kun</option>
+        <option value="month">Oxirgi 1 oy</option>
+        <option value="year">Oxirgi 1 yil</option>
+        <option value="custom">Maxsus sana</option>
+      </select>
+
+      <input type="date" id="fromDate">
+      <input type="date" id="toDate">
+
+      <button class="btn primary" id="applyFilter">🔍 Filtrlash</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn">📄 PDF</button>
+      <button class="btn">📊 XLS</button>
+      <button class="btn">🖨 Chop etish</button>
+      <button class="btn danger">🔄 Yangilash</button>
+    </div>
+  </div>
+
+  <!-- ===== STATISTIK KARTALAR ===== -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <h4>👥 Foydalanuvchilar</h4>
+      <span class="stat-value" id="usersCount">0</span>
+      <p>Ro‘yxatdan o‘tganlar</p>
+    </div>
+
+    <div class="stat-card">
+      <h4>📚 Kurslar</h4>
+      <span class="stat-value" id="coursesCount">0</span>
+      <p>Faol kurslar</p>
+    </div>
+
+    <div class="stat-card">
+      <h4>📝 Testlar</h4>
+      <span class="stat-value" id="testsCount">0</span>
+      <p>O‘tkazilgan testlar</p>
+    </div>
+
+    <div class="stat-card">
+      <h4>🎓 Sertifikatlar</h4>
+      <span class="stat-value" id="certCount">0</span>
+      <p>Berilgan sertifikatlar</p>
+    </div>
+
+  </div>
+
+  <!-- ===== GRAFIKLAR ===== -->
+  <div class="charts-grid">
+
+    <div class="chart-box">
+      <h3>📈 Foydalanuvchilar faolligi</h3>
+      <div class="chart-placeholder">[ Grafik joyi ]</div>
+    </div>
+
+    <div class="chart-box">
+      <h3>📊 Kurslar bo‘yicha statistika</h3>
+      <div class="chart-placeholder">[ Grafik joyi ]</div>
+    </div>
+
+  </div>
+
+  <!-- ===== JADVAL ===== -->
+  <div class="table-section">
+    <h3>📋 Batafsil statistika</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sana</th>
+          <th>Foydalanuvchilar</th>
+          <th>Kurslar</th>
+          <th>Testlar</th>
+          <th>Sertifikatlar</th>
+        </tr>
+      </thead>
+      <tbody id="statsTable">
+        <!-- JS orqali to‘ldiriladi -->
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- ===== JS ===== -->
+<script src="/frontend/admin/pages/statistics.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>

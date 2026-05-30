@@ -1,0 +1,137 @@
+<!-- pages/notif-test-results.html -->
+<div class="ntr-page" id="ntrPage">
+  <div class="ntr-header">
+    <div class="ntr-title">
+      <div class="ntr-badge">🔔 Bildirishnomalar</div>
+      <h1>Test natijalari</h1>
+      <p>Test topshirgan talabalarning natijalari bo‘yicha bildirishnomalar, filtr, eksport va boshqaruv.</p>
+    </div>
+
+    <div class="ntr-actions">
+      <button class="ntr-btn ghost" id="ntrBtnRefresh" type="button">↻ Yangilash</button>
+      <button class="ntr-btn" id="ntrBtnMarkAll" type="button">✓ Hammasini o‘qilgan qilish</button>
+      <button class="ntr-btn warning" id="ntrBtnClearRead" type="button">🧹 O‘qilganlarni tozalash</button>
+    </div>
+  </div>
+
+  <div class="ntr-toolbar">
+    <div class="ntr-row">
+      <div class="ntr-field">
+        <label>Qidiruv</label>
+        <input id="ntrSearch" type="text" placeholder="Talaba, test, guruh, kurs..." autocomplete="off">
+      </div>
+
+      <div class="ntr-field">
+        <label>Status</label>
+        <select id="ntrStatus">
+          <option value="all">Barchasi</option>
+          <option value="unread">O‘qilmagan</option>
+          <option value="read">O‘qilgan</option>
+        </select>
+      </div>
+
+      <div class="ntr-field">
+        <label>Natija</label>
+        <select id="ntrResult">
+          <option value="all">Barchasi</option>
+          <option value="passed">O‘tdi</option>
+          <option value="failed">Yiqildi</option>
+        </select>
+      </div>
+
+      <div class="ntr-field">
+        <label>Tezkor sana</label>
+        <select id="ntrQuickDate">
+          <option value="custom">Tanlangan</option>
+          <option value="7d">1 haftalik</option>
+          <option value="30d">1 oylik</option>
+          <option value="365d">1 yillik</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ntr-row">
+      <div class="ntr-field">
+        <label>Sana: dan</label>
+        <input id="ntrDateFrom" type="date">
+      </div>
+
+      <div class="ntr-field">
+        <label>Sana: gacha</label>
+        <input id="ntrDateTo" type="date">
+      </div>
+
+      <div class="ntr-field ntr-field-wide">
+        <label>Eksport / Chop</label>
+        <div class="ntr-export">
+          <button class="ntr-btn" id="ntrBtnPDF" type="button">PDF</button>
+          <button class="ntr-btn" id="ntrBtnXLS" type="button">XLS</button>
+          <button class="ntr-btn" id="ntrBtnPrint" type="button">Chop</button>
+        </div>
+      </div>
+
+      <div class="ntr-field">
+        <label>&nbsp;</label>
+        <button class="ntr-btn primary" id="ntrBtnApply" type="button">Filtrlash</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ntr-stats">
+    <div class="ntr-card">
+      <div class="ntr-card-title">Jami</div>
+      <div class="ntr-card-value" id="ntrStatTotal">0</div>
+      <div class="ntr-card-sub">bildirishnoma</div>
+    </div>
+    <div class="ntr-card accent">
+      <div class="ntr-card-title">O‘qilmagan</div>
+      <div class="ntr-card-value" id="ntrStatUnread">0</div>
+      <div class="ntr-card-sub">ta yangi</div>
+    </div>
+    <div class="ntr-card success">
+      <div class="ntr-card-title">O‘tdi</div>
+      <div class="ntr-card-value" id="ntrStatPassed">0</div>
+      <div class="ntr-card-sub">muvaffaqiyatli</div>
+    </div>
+    <div class="ntr-card danger">
+      <div class="ntr-card-title">Yiqildi</div>
+      <div class="ntr-card-value" id="ntrStatFailed">0</div>
+      <div class="ntr-card-sub">qayta topshirish</div>
+    </div>
+  </div>
+
+  <div class="ntr-table-wrap">
+    <table class="ntr-table" id="ntrTable">
+      <thead>
+        <tr>
+          <th style="width:44px;"><input type="checkbox" id="ntrSelectAll"></th>
+          <th style="width:110px;">Sana</th>
+          <th>Talaba</th>
+          <th style="width:160px;">Test</th>
+          <th style="width:120px;">Ball</th>
+          <th style="width:120px;">Natija</th>
+          <th style="width:110px;">Status</th>
+          <th style="width:170px;">Amallar</th>
+        </tr>
+      </thead>
+      <tbody id="ntrTbody">
+        <!-- JS render qiladi -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ntr-footer">
+    <div class="ntr-bulk">
+      <button class="ntr-btn" id="ntrBtnBulkRead" type="button">✓ Tanlanganlarni o‘qilgan</button>
+      <button class="ntr-btn danger" id="ntrBtnBulkDelete" type="button">🗑 Tanlanganlarni o‘chirish</button>
+    </div>
+    <div class="ntr-pager">
+      <button class="ntr-btn ghost" id="ntrPrev" type="button">←</button>
+      <span id="ntrPageInfo">1 / 1</span>
+      <button class="ntr-btn ghost" id="ntrNext" type="button">→</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="ntr-toast" id="ntrToast" aria-live="polite" aria-atomic="true"></div>
+</div>

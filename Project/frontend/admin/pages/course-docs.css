@@ -1,0 +1,242 @@
+.docs-page {
+  background: linear-gradient(135deg, rgba(30, 100, 80, .5) 0%, rgba(20, 80, 60, .4) 100%);
+  padding: 30px;
+  color: #eaf1ff;
+}
+
+.docs-header {
+  margin-bottom: 18px;
+}
+
+.docs-header h2 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  color: #8fd8ff;
+  text-shadow: 0 0 14px rgba(143,216,255,0.45);
+}
+
+.docs-header p,
+.docs-toolbar-note,
+.docs-upload-head p {
+  margin: 0;
+  color: rgba(234,241,255,0.78);
+  font-size: 14px;
+}
+
+.docs-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: rgba(10,20,60,.6);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 18px;
+  backdrop-filter: blur(12px);
+}
+
+.docs-toolbar-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.docs-upload-card {
+  background: rgba(10,20,60,.72);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+}
+
+.docs-upload-card.hidden {
+  display: none;
+}
+
+.docs-upload-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.docs-upload-head h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.docs-badge {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(93,220,255,.18);
+  color: #bfe6ff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.docs-upload-form {
+  display: grid;
+  gap: 14px;
+}
+
+.docs-upload-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: #eaf1ff;
+  font-weight: 600;
+}
+
+.docs-upload-form input,
+.docs-upload-form select,
+.docs-upload-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  outline: none;
+  font: inherit;
+}
+
+.docs-upload-form input::file-selector-button {
+  margin-right: 12px;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+}
+
+.docs-upload-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.docs-upload-form input:focus,
+.docs-upload-form select:focus,
+.docs-upload-form textarea:focus {
+  border-color: rgba(143,216,255,.55);
+  box-shadow: 0 0 0 3px rgba(143,216,255,.10);
+}
+
+.docs-upload-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.docs-table-wrapper {
+  background: rgba(10,20,60,.6);
+  border-radius: 18px;
+  overflow: auto;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 16px 42px rgba(0,0,0,.32);
+}
+
+.docs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.docs-table th,
+.docs-table td {
+  padding: 14px 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.docs-table thead {
+  background: rgba(255,255,255,.08);
+}
+
+.docs-table th {
+  color: #bfe6ff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.docs-table tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  transition: background .2s ease;
+}
+
+.docs-table tbody tr:hover {
+  background: rgba(255,255,255,.06);
+}
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.08);
+  color: #eaf1ff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, rgba(93,220,255,.32), rgba(143,124,255,.22));
+}
+
+.btn.danger {
+  background: linear-gradient(135deg, rgba(255,92,92,.28), rgba(255,92,92,.10));
+}
+
+.btn.success {
+  background: linear-gradient(135deg, rgba(0,255,156,.28), rgba(0,255,156,.10));
+}
+
+.btn.small {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.btn-download {
+  color: #40c4ff;
+  cursor: pointer;
+}
+
+.btn-delete {
+  color: #ff5252;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .docs-page {
+    padding: 18px;
+  }
+
+  .docs-toolbar,
+  .docs-upload-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .docs-upload-actions {
+    justify-content: stretch;
+  }
+
+  .docs-upload-actions .btn {
+    width: 100%;
+  }
+}

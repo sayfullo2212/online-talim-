@@ -1,0 +1,144 @@
+/* =================================
+   RESURSLAR KUTUBXONASI STYLES
+   Tebis.Edu.uz Admin Panel
+================================= */
+
+.library-page {
+  background: linear-gradient(135deg, rgba(15, 80, 120, .5) 0%, rgba(25, 100, 140, .4) 100%);
+  padding: 30px;
+  color: #eaf1ff;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Header */
+.page-header {
+  margin-bottom: 25px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #6fdcff, #8a7cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-header p {
+  margin-top: 6px;
+  color: #cfd8ff;
+  font-size: 15px;
+}
+
+/* Toolbar */
+.library-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.library-toolbar input,
+.library-toolbar select {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  outline: none;
+}
+
+.library-toolbar input {
+  flex: 1;
+  min-width: 240px;
+}
+
+.library-toolbar select {
+  min-width: 180px;
+}
+
+.library-toolbar .btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, #5fdcff, #7c7cff);
+  color: #0a0f3d;
+}
+
+/* Grid */
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* Card */
+.resource-card {
+  background: rgba(0, 20, 60, 0.55);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  transition: 0.3s;
+}
+
+.resource-card:hover {
+  transform: translateY(-4px);
+}
+
+.resource-type {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.resource-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.resource-desc {
+  font-size: 14px;
+  color: #cfd8ff;
+  margin-bottom: 10px;
+}
+
+.resource-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.resource-actions button {
+  flex: 1;
+  padding: 6px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-view {
+  background: #2d8cff;
+  color: #fff;
+}
+
+.btn-delete {
+  background: #ff4d4d;
+  color: #fff;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

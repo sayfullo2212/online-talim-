@@ -1,0 +1,58 @@
+<link rel="stylesheet" href="/frontend/admin/pages/cert-generate.css">
+
+<div class="certificate-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1>🎓 Sertifikat generatsiyasi</h1>
+    <p>Talabalar uchun sertifikat yaratish, yuklash va tekshirish</p>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="action-panel">
+    <button class="btn primary" id="btn-generate">
+      ➕ Sertifikat yaratish
+    </button>
+    <button class="btn info" id="btn-preview">
+      👁 Oldindan ko‘rish
+    </button>
+    <button class="btn success" id="btn-download">
+      ⬇️ PDF yuklab olish
+    </button>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-card">
+    <div class="form-group">
+      <label>Talaba ismi</label>
+      <input type="text" id="studentName" placeholder="Ism Familiya">
+    </div>
+
+    <div class="form-group">
+      <label>Kurs nomi</label>
+      <input type="text" id="courseName" placeholder="Kurs nomi">
+    </div>
+
+    <div class="form-group">
+      <label>Berilgan sana</label>
+      <input type="date" id="issueDate">
+    </div>
+
+    <div class="form-group">
+      <label>Sertifikat raqami</label>
+      <input type="text" id="certNumber" placeholder="CERT-2025-001">
+    </div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="preview-card" id="certificatePreview">
+    <h2>SERTIFIKAT</h2>
+    <p class="name">—</p>
+    <p class="course">—</p>
+    <p class="date">—</p>
+    <span class="number">—</span>
+  </div>
+
+</div>
+
+<script src="/frontend/admin/pages/cert-generate.js"></script>

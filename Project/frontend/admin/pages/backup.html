@@ -1,0 +1,50 @@
+<div class="backup-page">
+
+  <div class="backup-header">
+    <div>
+      <h2>💾 Zaxira nusxa olish (Backup)</h2>
+      <p>Tizim ma'lumotlarini saqlash va tiklash boshqaruvi</p>
+    </div>
+
+    <div class="backup-actions">
+      <button id="createBackup">➕ Backup yaratish</button>
+      <button id="refreshBackup">🔄 Yangilash</button>
+    </div>
+  </div>
+
+  <!-- Backup Stats -->
+  <div class="backup-stats">
+
+    <div class="stat-card">
+      <h3 id="backupCount">0</h3>
+      <p>Backup soni</p>
+    </div>
+
+    <div class="stat-card">
+      <h3 id="backupSize">0 MB</h3>
+      <p>Umumiy hajm</p>
+    </div>
+
+  </div>
+
+  <!-- Backup table -->
+  <div class="backup-table-wrapper">
+
+    <table class="backup-table">
+
+      <thead>
+        <tr>
+          <th>Sana</th>
+          <th>Nomi</th>
+          <th>Hajmi</th>
+          <th>Amallar</th>
+        </tr>
+      </thead>
+
+      <tbody id="backupTable"></tbody>
+
+    </table>
+
+  </div>
+
+</div>

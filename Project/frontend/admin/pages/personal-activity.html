@@ -1,0 +1,71 @@
+<!-- =========================================================
+  SHAXSIY O‘QUV FAOLIYATI — HISOBOT
+  Tebis.Edu.uz | Admin Panel
+========================================================= -->
+
+<link rel="stylesheet" href="/frontend/admin/pages/personal-activity.css">
+
+<section class="activity-page" id="personalActivity">
+
+  <!-- HEADER -->
+  <header class="page-header">
+    <div class="icon">📈</div>
+    <div>
+      <h1>Shaxsiy o‘quv faoliyati</h1>
+      <p>Talabaning kurslar, darslar va testlardagi faollik darajasi</p>
+    </div>
+  </header>
+
+  <!-- SUMMARY -->
+  <div class="stats-grid">
+    <div class="stat-card info">
+      <span id="coursesCount">0</span>
+      <p>Faol kurslar</p>
+    </div>
+    <div class="stat-card success">
+      <span id="completedLessons">0</span>
+      <p>Tugallangan darslar</p>
+    </div>
+    <div class="stat-card warning">
+      <span id="testsPassed">0</span>
+      <p>O‘tilgan testlar</p>
+    </div>
+    <div class="stat-card danger">
+      <span id="avgScore">0%</span>
+      <p>O‘rtacha baho</p>
+    </div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-panel">
+    <input type="text" id="studentSearch" placeholder="👤 Talaba ismi">
+    <select id="activityFilter">
+      <option value="all">Barcha faoliyat</option>
+      <option value="lesson">Darslar</option>
+      <option value="test">Testlar</option>
+    </select>
+    <button class="btn primary" id="reloadBtn">🔄 Yangilash</button>
+  </div>
+
+  <!-- ACTIVITY TABLE -->
+  <div class="table-wrapper">
+    <table class="activity-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Faoliyat turi</th>
+          <th>Kurs / Mavzu</th>
+          <th>Sana</th>
+          <th>Natija</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="activityTable">
+        <!-- JS orqali -->
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<script src="/frontend/admin/pages/personal-activity.js"></script>

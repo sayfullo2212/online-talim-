@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>So‘nggi yangiliklar</title>
+
+  <!-- Asosiy admin dizayn -->
+  <link rel="stylesheet" href="/frontend/admin/pages/news.css">
+  <!-- Shu sahifa uchun maxsus CSS keyin qo‘shiladi -->
+</head>
+<body>
+
+<h2>So‘nggi yangiliklar</h2>
+
+<!-- ===== TOOLBAR ===== -->
+<div class="toolbar">
+  <button class="btn primary" data-action="add">➕ Yangi yangilik</button>
+  <button class="btn" data-action="filter">🔍 Filtr</button>
+  <button class="btn" data-action="sort">🔃 Sortirovka</button>
+  <button class="btn" data-action="pdf">📄 PDF</button>
+  <button class="btn" data-action="xls">📊 XLS</button>
+  <button class="btn" data-action="print">🖨 Print</button>
+  <button class="btn" data-action="refresh">🔄 Yangilash</button>
+</div>
+
+<!-- ===== FILTER PANEL ===== -->
+<div class="filter-panel" id="newsFilter">
+  <h3>Yangiliklarni filtrlash</h3>
+
+  <div class="filter-options">
+    <button class="btn small" data-range="7">Oxirgi 7 kun</button>
+    <button class="btn small" data-range="30">Oxirgi 30 kun</button>
+    <button class="btn small" data-range="365">Oxirgi 1 yil</button>
+  </div>
+
+  <div class="custom-date">
+    <label>Boshlanish sana:</label>
+    <input type="date" id="newsStart">
+
+    <label>Tugash sana:</label>
+    <input type="date" id="newsEnd">
+  </div>
+
+  <div class="filter-actions">
+    <button class="btn primary" id="applyNewsFilter">Filtrni qo‘llash</button>
+    <button class="btn" id="closeNewsFilter">Yopish</button>
+  </div>
+</div>
+
+<!-- ===== STATISTICS ===== -->
+<div class="overview-cards">
+  <div class="overview-card">📰 Jami yangiliklar<br><strong>128</strong></div>
+  <div class="overview-card">🆕 Bugungi yangiliklar<br><strong>5</strong></div>
+  <div class="overview-card">👁 Ko‘rilganlar<br><strong>24 580</strong></div>
+  <div class="overview-card">📢 Faol yangiliklar<br><strong>96</strong></div>
+</div>
+
+<!-- ===== NEWS TABLE ===== -->
+<h3>Yangiliklar ro‘yxati</h3>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Sarlavha</th>
+      <th>Kategoriya</th>
+      <th>Status</th>
+      <th>Sana</th>
+      <th>Amallar</th>
+    </tr>
+  </thead>
+
+  <tbody id="newsTable">
+    <tr data-date="2025-12-23">
+      <td>1</td>
+      <td>Tizim 1.4.4 versiyaga yangilandi</td>
+      <td>Tizim</td>
+      <td class="ok">Faol</td>
+      <td>2025-12-23</td>
+      <td>
+        <button class="btn small">✏️ Tahrirlash</button>
+        <button class="btn small">🗑 O‘chirish</button>
+      </td>
+    </tr>
+
+    <tr data-date="2025-12-20">
+      <td>2</td>
+      <td>Yangi kurslar ishga tushdi</td>
+      <td>Kurslar</td>
+      <td class="warn">Arxiv</td>
+      <td>2025-12-20</td>
+      <td>
+        <button class="btn small">✏️ Tahrirlash</button>
+        <button class="btn small">🗑 O‘chirish</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ===== JS ===== -->
+<script src="/frontend/admin/pages/news.js"></script>
+<!-- news.js keyin qo‘shiladi -->
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin boshqaruvi | Tebis.Edu.uz</title>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="/frontend/admin/pages/admin.css" />
+</head>
+
+<body>
+  <div class="admin-page" id="adminPage">
+    <header class="ap-header">
+      <div class="ap-title">
+        <div class="ap-ico">👮‍♂️</div>
+        <div>
+          <h1>Admin boshqaruvi</h1>
+          <p>Adminlarni qo‘shish, rollarni boshqarish, bloklash va audit bilan nazorat qilish</p>
+        </div>
+      </div>
+
+      <div class="ap-actions">
+        <button class="btn primary" id="btnAdd">➕ Admin qo‘shish</button>
+        <button class="btn soft" id="btnExport">📤 CSV Export</button>
+        <button class="btn soft" id="btnRefresh">🔄 Yangilash</button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="ap-stats">
+      <div class="stat">
+        <div class="k">Jami admin</div>
+        <div class="v" id="stTotal">0</div>
+      </div>
+      <div class="stat">
+        <div class="k">Active</div>
+        <div class="v ok" id="stActive">0</div>
+      </div>
+      <div class="stat">
+        <div class="k">Blocked</div>
+        <div class="v bad" id="stBlocked">0</div>
+      </div>
+      <div class="stat">
+        <div class="k">Oxirgi 7 kun</div>
+        <div class="v info" id="stWeek">0</div>
+      </div>
+    </section>
+
+    <!-- Toolbar -->
+    <section class="ap-toolbar card">
+      <div class="tool">
+        <label>Qidiruv</label>
+        <input id="qSearch" type="text" placeholder="Ism, login, email..." />
+      </div>
+
+      <div class="tool">
+        <label>Rol</label>
+        <select id="qRole">
+          <option value="all">Barchasi</option>
+          <option value="admin">Admin</option>
+          <option value="moderator">Moderator</option>
+          <option value="viewer">Viewer</option>
+        </select>
+      </div>
+
+      <div class="tool">
+        <label>Status</label>
+        <select id="qStatus">
+          <option value="all">Barchasi</option>
+          <option value="active">Active</option>
+          <option value="blocked">Blocked</option>
+        </select>
+      </div>
+
+      <div class="tool">
+        <label>Saralash</label>
+        <select id="qSort">
+          <option value="new">Yangi → eski</option>
+          <option value="old">Eski → yangi</option>
+          <option value="name">Ism A→Z</option>
+          <option value="role">Rol bo‘yicha</option>
+        </select>
+      </div>
+
+      <div class="tool tool-actions">
+        <button class="btn soft" id="btnClear">🧹 Tozalash</button>
+        <button class="btn soft" id="btnSeed">✨ Demo ma’lumot</button>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="card ap-card">
+      <div class="card-head">
+        <div class="card-title">Adminlar ro‘yxati</div>
+        <div class="hint" id="listHint">0 ta natija</div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ap-table">
+          <thead>
+            <tr>
+              <th style="width:60px">#</th>
+              <th>Admin</th>
+              <th style="width:180px">Rol</th>
+              <th style="width:130px">Status</th>
+              <th style="width:170px">Oxirgi kirish</th>
+              <th style="width:250px">Amallar</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="ap-modal-backdrop" id="modal">
+      <div class="ap-modal" role="dialog" aria-modal="true">
+        <div class="m-head">
+          <div class="m-title" id="mTitle">Admin qo‘shish</div>
+          <button class="icon-btn" id="mClose">✕</button>
+        </div>
+
+        <div class="m-body">
+          <div class="m-grid">
+            <div class="field">
+              <label>F.I.Sh</label>
+              <input id="mName" type="text" placeholder="Ism Familiya" />
+            </div>
+            <div class="field">
+              <label>Login</label>
+              <input id="mLogin" type="text" placeholder="admin_login" />
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input id="mEmail" type="email" placeholder="admin@tebis.edu.uz" />
+            </div>
+            <div class="field">
+              <label>Rol</label>
+              <select id="mRole">
+                <option value="admin">Admin</option>
+                <option value="moderator">Moderator</option>
+                <option value="viewer">Viewer</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Status</label>
+              <select id="mStatus">
+                <option value="active">Active</option>
+                <option value="blocked">Blocked</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Oxirgi kirish</label>
+              <input id="mLast" type="text" placeholder="dd.mm.yyyy hh:mm" />
+            </div>
+
+            <div class="field full">
+              <label>Izoh</label>
+              <textarea id="mNote" rows="4" placeholder="Admin haqida qisqa izoh..."></textarea>
+            </div>
+          </div>
+
+          <div class="m-foot">
+            <button class="btn soft" id="mCancel">Bekor</button>
+            <button class="btn primary" id="mSave">Saqlash</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-stack" id="toast"></div>
+  </div>
+
+  <!-- Page JS -->
+  <script src="/frontend/admin/pages/admin.js"></script>
+</body>
+</html>

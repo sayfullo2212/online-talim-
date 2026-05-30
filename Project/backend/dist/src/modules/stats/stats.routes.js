@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const stats_controller_1 = require("./stats.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.manageAuthMiddleware);
+router.get("/", stats_controller_1.getStats);
+router.get("/reports", stats_controller_1.getReportStats);
+exports.default = router;

@@ -1,0 +1,358 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  TEACHER
+  ADMIN
+}
+
+// ─── Foydalanuvchilar ───────────────────────────────────
+model User {
+  id                  String    @id @default(uuid())
+  fullName            String
+  email               String    @unique
+  password            String
+  role                Role      @default(STUDENT)
+  status              String    @default("active")
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+  lastLoginAt         DateTime?
+  passwordChangedAt   DateTime?
+  createdAt           DateTime  @default(now())
+
+  enrollments   Enrollment[]
+  testResults   TestResult[]
+  certificates  Certificate[]
+  activityLogs  ActivityLog[]
+  chatMessages  ChatMessage[]
+  forumTopics   ForumTopic[]
+  forumPosts    ForumPost[]
+  userBadges    UserBadge[]
+  taughtCourses Course[] @relation("CourseTeacher")
+}
+
+// ─── Asosiy / Sayt ────────────────────────────────────────
+model SiteOverview {
+  id        String   @id @default(uuid())
+  section   String
+  title     String
+  content   String
+  icon      String?
+  order     Int      @default(0)
+  status    String   @default("active")
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
+
+model News {
+  id          String    @id @default(uuid())
+  title       String
+  summary     String?
+  content     String
+  imageUrl    String?
+  status      String    @default("draft")
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model QuickMenuItem {
+  id        String   @id @default(uuid())
+  label     String
+  icon      String?
+  url       String
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+// ─── Kurslar ──────────────────────────────────────────────
+model Course {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  price       Float
+  imageUrl    String?
+  category    String?
+  teacher     String?
+  teacherId   String?
+  status      String   @default("active")
+  startDate   String?
+  endDate     String?
+  duration    Int?
+  level       String?  @default("beginner")
+  createdAt   DateTime @default(now())
+
+  enrollments Enrollment[]
+  materials   Material[]
+  tasks       Task[]
+  tests       Test[]
+  certificates Certificate[]
+  teacherUser User? @relation("CourseTeacher", fields: [teacherId], references: [id], onDelete: SetNull)
+}
+
+model Enrollment {
+  id        String   @id @default(uuid())
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+}
+
+model Material {
+  id          String   @id @default(uuid())
+  title       String
+  type        String
+  url         String
+  description String?
+  duration    Int?
+  courseId    String
+  createdAt   DateTime @default(now())
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+model Task {
+  id          String    @id @default(uuid())
+  title       String
+  description String
+  courseId    String
+  dueDate     DateTime?
+  maxScore    Int       @default(100)
+  status      String    @default("active")
+  createdAt   DateTime  @default(now())
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+// ─── Fanlar va kutubxona ──────────────────────────────────
+model Subject {
+  id          String   @id @default(uuid())
+  name        String
+  code        String?
+  description String?
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+
+  libraryResources LibraryResource[]
+}
+
+model LibraryResource {
+  id          String   @id @default(uuid())
+  title       String
+  type        String
+  url         String?
+  description String?
+  subjectId   String?
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+
+  subject Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+}
+
+// ─── Testlar ──────────────────────────────────────────────
+model Test {
+  id           String   @id @default(uuid())
+  title        String
+  description  String?
+  courseId     String?
+  type         String   @default("auto")
+  duration     Int?
+  passingScore Int      @default(60)
+  status       String   @default("active")
+  createdAt    DateTime @default(now())
+
+  course    Course?        @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  questions TestQuestion[]
+  results   TestResult[]
+}
+
+model TestQuestion {
+  id            String   @id @default(uuid())
+  testId        String
+  question      String
+  options       String
+  correctAnswer String
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  test Test @relation(fields: [testId], references: [id], onDelete: Cascade)
+}
+
+model TestResult {
+  id          String   @id @default(uuid())
+  userId      String
+  testId      String
+  score       Float
+  passed      Boolean  @default(false)
+  completedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  test Test @relation(fields: [testId], references: [id], onDelete: Cascade)
+}
+
+model GradingRule {
+  id         String   @id @default(uuid())
+  name       String
+  minScore   Float
+  maxScore   Float
+  gradeLabel String
+  status     String   @default("active")
+  createdAt  DateTime @default(now())
+}
+
+// ─── Sertifikatlar ────────────────────────────────────────
+model Certificate {
+  id         String   @id @default(uuid())
+  userId     String
+  courseId   String?
+  code       String   @unique
+  title      String
+  pdfUrl     String?
+  linkedInUrl String?
+  issuedAt   DateTime @default(now())
+  status     String   @default("active")
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
+}
+
+// ─── Faollik ──────────────────────────────────────────────
+model ActivityLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  action     String
+  entityType String?
+  entityId   String?
+  details    String?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model GamificationBadge {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  points      Int      @default(10)
+  icon        String?
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+
+  userBadges UserBadge[]
+}
+
+model UserBadge {
+  id        String   @id @default(uuid())
+  userId    String
+  badgeId   String
+  earnedAt  DateTime @default(now())
+
+  user  User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge GamificationBadge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeId])
+}
+
+// ─── Forum ────────────────────────────────────────────────
+model ForumTopic {
+  id        String   @id @default(uuid())
+  title     String
+  content   String
+  authorId  String?
+  status    String   @default("open")
+  createdAt DateTime @default(now())
+
+  author User?       @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  posts  ForumPost[]
+}
+
+model ForumPost {
+  id        String   @id @default(uuid())
+  topicId   String
+  authorId  String?
+  content   String
+  createdAt DateTime @default(now())
+
+  topic  ForumTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  author User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+}
+
+// ─── Chat ─────────────────────────────────────────────────
+model ChatRoom {
+  id        String   @id @default(uuid())
+  name      String
+  type      String   @default("group")
+  status    String   @default("active")
+  createdAt DateTime @default(now())
+
+  messages ChatMessage[]
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  roomId    String?
+  userId    String?
+  message   String
+  type      String   @default("simple")
+  createdAt DateTime @default(now())
+
+  room ChatRoom? @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+// ─── Bildirishnomalar ─────────────────────────────────────
+model Notification {
+  id         String   @id @default(uuid())
+  title      String
+  body       String
+  type       String
+  targetRole String?
+  status     String   @default("sent")
+  createdAt  DateTime @default(now())
+}
+
+// ─── Tizim ────────────────────────────────────────────────
+model RolePermission {
+  id          String   @id @default(uuid())
+  role        String
+  permission  String
+  description String?
+  createdAt   DateTime @default(now())
+
+  @@unique([role, permission])
+}
+
+model SystemLog {
+  id        String   @id @default(uuid())
+  level     String   @default("info")
+  message   String
+  source    String?
+  createdAt DateTime @default(now())
+}
+
+model BackupRecord {
+  id        String   @id @default(uuid())
+  filename  String
+  size      Int?
+  status    String   @default("completed")
+  createdAt DateTime @default(now())
+}
+
+model AppSetting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String
+  category  String   @default("general")
+  updatedAt DateTime @updatedAt
+}

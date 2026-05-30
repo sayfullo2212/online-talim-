@@ -1,0 +1,79 @@
+<div class="videos-page">
+
+<div class="videos-header">
+
+<div>
+<h2>🎥 Video darslar</h2>
+<p>Kurs video darslarini boshqarish</p>
+</div>
+
+<div class="videos-actions">
+
+<input type="text" id="videoSearch" placeholder="Video qidirish...">
+
+<button id="addVideoBtn">
+➕ Video qo‘shish
+</button>
+
+</div>
+
+</div>
+
+<!-- STATS -->
+
+<div class="videos-stats">
+
+<div class="v-card">
+<h3 id="videoCount">0</h3>
+<p>Video darslar</p>
+</div>
+
+<div class="v-card">
+<h3 id="videoDuration">0 min</h3>
+<p>Umumiy davomiylik</p>
+</div>
+
+<div class="v-card">
+<h3 id="activeVideos">0</h3>
+<p>Faol videolar</p>
+</div>
+
+</div>
+
+<!-- VIDEO TABLE -->
+
+<div class="videos-table-wrapper">
+
+<table class="videos-table">
+
+<thead>
+
+<tr>
+<th>#</th>
+<th>Thumbnail</th>
+<th>Nomi</th>
+<th>Kurs</th>
+<th>Davomiylik</th>
+<th>Status</th>
+<th>Amallar</th>
+</tr>
+
+</thead>
+
+<tbody id="videosTable"></tbody>
+
+</table>
+
+</div>
+
+<!-- VIDEO PREVIEW -->
+
+<div class="video-preview" id="videoPreview">
+
+<h3>Video preview</h3>
+
+<video controls id="previewPlayer"></video>
+
+</div>
+
+</div>

@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const cms_controller_1 = require("./cms.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const role_middleware_1 = require("../../middlewares/role.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.manageAuthMiddleware);
+router.get("/meta", cms_controller_1.getMeta);
+router.get("/helpers/courses", cms_controller_1.listCoursesForForm);
+router.get("/:entity/:id", cms_controller_1.getEntity);
+router.get("/:entity", cms_controller_1.listEntities);
+router.post("/:entity", (0, role_middleware_1.roleMiddleware)("ADMIN", "TEACHER"), cms_controller_1.createEntity);
+router.put("/:entity/:id", (0, role_middleware_1.roleMiddleware)("ADMIN", "TEACHER"), cms_controller_1.updateEntity);
+router.delete("/:entity/:id", (0, role_middleware_1.roleMiddleware)("ADMIN"), cms_controller_1.deleteEntity);
+exports.default = router;

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kurs materiallari | Tebis Edu Admin</title>
+
+  <!-- PAGE CSS -->
+  <link rel="stylesheet" href="/frontend/admin/pages/course-materials.css" />
+</head>
+<body>
+
+<div class="materials-page" id="courseMaterialsPage">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>📦 Kurs materiallari</h1>
+    <p>Barcha kurslar uchun yaratilgan o‘quv materiallarini boshqarish va nazorat qilish</p>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="materials-toolbar">
+
+    <!-- LEFT -->
+    <div class="toolbar-left">
+      <input
+        type="text"
+        id="materialSearch"
+        placeholder="🔍 Material nomi bo‘yicha qidirish"
+      />
+
+      <select id="filterCourse">
+        <option value="">Barcha kurslar</option>
+      </select>
+
+      <select id="filterType">
+        <option value="">Barcha turlar</option>
+        <option value="document">📄 Hujjat</option>
+        <option value="video">🎥 Video</option>
+        <option value="audio">🎧 Audio</option>
+        <option value="task">📝 Topshiriq</option>
+        <option value="test">🧪 Test</option>
+      </select>
+
+      <button class="btn btn-filter" id="applyMaterialFilter">
+        Filtrlash
+      </button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="toolbar-right">
+      <button class="btn btn-primary" id="addMaterialBtn">
+        ➕ Material qo‘shish
+      </button>
+      <button class="btn btn-outline" id="exportPDF">
+        📄 PDF
+      </button>
+      <button class="btn btn-outline" id="exportXLS">
+        📊 XLS
+      </button>
+      <button class="btn btn-outline" id="refreshMaterials">
+        🔄 Yangilash
+      </button>
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+  <div class="materials-table-wrapper">
+    <table class="materials-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Material nomi</th>
+          <th>Kurs</th>
+          <th>Turi</th>
+          <th>Izoh</th>
+          <th>Sana</th>
+          <th>Fayl</th>
+          <th>Amallar</th>
+        </tr>
+      </thead>
+
+      <tbody id="materialsTableBody">
+        <!-- JS orqali to‘ldiriladi -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state hidden" id="materialsEmpty">
+    📭 Hozircha materiallar mavjud emas
+  </div>
+
+</div>
+
+<div class="material-modal hidden" id="materialModal" aria-hidden="true">
+  <div class="material-modal-card">
+    <div class="material-modal-header">
+      <div>
+        <h2>Material yuklash</h2>
+        <p>Tanlangan kursga yangi hujjat yoki media fayl qo‘shing.</p>
+      </div>
+      <button class="modal-close" type="button" id="closeMaterialModal">×</button>
+    </div>
+
+    <form id="materialForm" class="material-form">
+      <label>
+        Sarlavha
+        <input type="text" id="materialTitle" placeholder="Masalan: HTML asoslari" required />
+      </label>
+
+      <label>
+        Kurs
+        <select id="materialCourse" required></select>
+      </label>
+
+      <label>
+        Fayl
+        <input type="file" id="materialFile" required />
+      </label>
+
+      <label>
+        Izoh
+        <textarea id="materialDescription" rows="3" placeholder="Ixtiyoriy qisqa tavsif"></textarea>
+      </label>
+
+      <div class="material-form-actions">
+        <button type="button" class="btn btn-outline" id="cancelMaterialModal">Bekor qilish</button>
+        <button type="submit" class="btn btn-primary">Yuklash</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PAGE JS -->
+<script src="/frontend/admin/pages/course-materials.js"></script>
+
+</body>
+</html>

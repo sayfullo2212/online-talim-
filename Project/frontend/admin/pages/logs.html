@@ -1,0 +1,42 @@
+<div class="monitoring-page">
+
+  <div class="monitor-header">
+    <div>
+      <h2>📊 Tizim monitoringi (Loglar)</h2>
+      <p>Tizim faoliyati va xatoliklar monitoringi</p>
+    </div>
+
+    <div class="monitor-actions">
+      <input type="text" id="logSearch" placeholder="Log qidirish..." />
+
+      <select id="logFilter">
+        <option value="all">Hammasi</option>
+        <option value="info">Info</option>
+        <option value="warning">Warning</option>
+        <option value="error">Error</option>
+      </select>
+
+      <button id="exportLogs">Export</button>
+      <button id="clearLogs">Tozalash</button>
+    </div>
+  </div>
+
+  <div class="monitor-table-wrapper">
+    <table class="monitor-table">
+
+      <thead>
+        <tr>
+          <th>Vaqt</th>
+          <th>Tip</th>
+          <th>Foydalanuvchi</th>
+          <th>Amal</th>
+          <th>IP</th>
+        </tr>
+      </thead>
+
+      <tbody id="logTableBody"></tbody>
+
+    </table>
+  </div>
+
+</div>

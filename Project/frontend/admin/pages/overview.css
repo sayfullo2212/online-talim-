@@ -1,0 +1,252 @@
+/* =====================================================
+   OVERVIEW.CSS — ASOSIY (HOME) SAHIFA
+   Talablar:
+   - Effektli, animatsiyali
+   - Filtr panel
+   - Statistik kartalar
+   - Jadval
+   - Toolbar tugmalar
+===================================================== */
+
+body {
+  background: linear-gradient(135deg, rgba(20, 60, 110, .5) 0%, rgba(30, 80, 130, .4) 100%) !important;
+}
+
+/* ===== PAGE TITLE ===== */
+h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+  color: #8fd8ff;
+  text-shadow: 0 0 14px rgba(143,216,255,0.4);
+}
+
+/* ===== TOOLBAR ===== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.btn {
+  padding: 9px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: linear-gradient(145deg,
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.02)
+  );
+  color: #eaf4ff;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  transition: all .35s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 16px 40px rgba(30,144,255,0.45);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg,
+    rgba(0,255,156,0.35),
+    rgba(0,255,156,0.15)
+  );
+  color: #eafff6;
+}
+
+.btn.small {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* ===== FILTER PANEL ===== */
+.filter-panel {
+  display: none;
+  margin: 20px 0 26px;
+  padding: 22px;
+  border-radius: 18px;
+  background: linear-gradient(160deg,
+    rgba(0,0,0,0.65),
+    rgba(0,0,0,0.45)
+  );
+  box-shadow: 0 18px 45px rgba(0,0,0,.65);
+  animation: slideDown .45s ease;
+}
+
+.filter-panel h3 {
+  margin-bottom: 14px;
+  color: #8fd8ff;
+}
+
+.filter-options {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.custom-date {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.custom-date label {
+  font-size: 13px;
+  opacity: .85;
+}
+
+.custom-date input {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ===== OVERVIEW CARDS ===== */
+.overview-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.overview-card {
+  background: linear-gradient(160deg,
+    rgba(255,255,255,0.14),
+    rgba(255,255,255,0.03)
+  );
+  padding: 22px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 15px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 38px rgba(0,0,0,.45);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+/* Light animation */
+.overview-card::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 220%;
+  height: 220%;
+  background: radial-gradient(circle,
+    rgba(255,255,255,0.15),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.overview-card:hover::before {
+  opacity: 1;
+}
+
+.overview-card strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 8px;
+  color: #9ad7ff;
+  text-shadow: 0 0 12px rgba(154,215,255,0.65);
+}
+
+.overview-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 22px 60px rgba(0,0,0,.75);
+}
+
+/* ===== MODULE TABLE ===== */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  margin-bottom: 30px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.data-table thead {
+  background: linear-gradient(90deg,
+    rgba(30,144,255,0.5),
+    rgba(79,195,255,0.25)
+  );
+}
+
+.data-table th,
+.data-table td {
+  padding: 14px;
+  text-align: left;
+}
+
+.data-table th {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.data-table tbody tr {
+  background: rgba(255,255,255,0.06);
+  transition: background .25s ease, transform .25s ease;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(30,144,255,0.18);
+  transform: scale(1.01);
+}
+
+.data-table .ok {
+  color: #00ff9c;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(0,255,156,.6);
+}
+
+.data-table .warn {
+  color: #ffcc00;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255,204,0,.6);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  h2 {
+    font-size: 22px;
+  }
+
+  .overview-card strong {
+    font-size: 24px;
+  }
+
+  .custom-date {
+    grid-template-columns: 1fr;
+  }
+}

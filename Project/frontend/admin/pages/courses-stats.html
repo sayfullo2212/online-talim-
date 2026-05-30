@@ -1,0 +1,67 @@
+<!-- =========================================================
+  KURSLAR STATISTIKASI — HISOBOT
+  Tebis.Edu.uz | Admin Panel
+========================================================= -->
+
+<link rel="stylesheet" href="/frontend/admin/pages/courses-stats.css">
+
+<section class="courses-stats-page" id="coursesStats">
+
+  <header class="page-header">
+    <div class="icon">📊</div>
+    <div>
+      <h1>Kurslar statistikasi</h1>
+      <p>Kurslar bo‘yicha tahlil, faollik va o‘sish ko‘rsatkichlari</p>
+    </div>
+  </header>
+
+  <!-- SUMMARY -->
+  <div class="stats-grid">
+    <div class="stat-card info">
+      <span id="totalCourses">0</span>
+      <p>Jami kurslar</p>
+    </div>
+    <div class="stat-card success">
+      <span id="activeCourses">0</span>
+      <p>Faol kurslar</p>
+    </div>
+    <div class="stat-card warning">
+      <span id="inactiveCourses">0</span>
+      <p>Nofaol kurslar</p>
+    </div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-panel">
+    <input type="text" id="searchCourse" placeholder="🔍 Kurs nomi bo‘yicha qidirish">
+    <select id="statusFilter">
+      <option value="all">Barcha holatlar</option>
+      <option value="active">Faol</option>
+      <option value="inactive">Nofaol</option>
+    </select>
+    <button class="btn primary" id="refreshStats">🔄 Yangilash</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrapper">
+    <table class="stats-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Kurs nomi</th>
+          <th>Talabalar</th>
+          <th>Materiallar</th>
+          <th>Testlar</th>
+          <th>Holat</th>
+          <th>Yaratilgan sana</th>
+        </tr>
+      </thead>
+      <tbody id="coursesTable">
+        <!-- JS orqali -->
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<script src="/frontend/admin/pages/courses-stats.js"></script>

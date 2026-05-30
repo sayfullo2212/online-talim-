@@ -1,0 +1,114 @@
+/* =========================================================
+  AI CHATBOT — STYLES
+========================================================= */
+
+.ai-chat-page {
+  background: linear-gradient(135deg, rgba(80, 40, 120, .5) 0%, rgba(60, 30, 100, .4) 100%);
+  padding: 30px;
+  color: #eaf1ff;
+  animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity:0; transform: translateY(10px); }
+  to { opacity:1; transform:none; }
+}
+
+/* HEADER */
+.ai-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  background: linear-gradient(90deg,#00e5ff,#7c4dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ai-header p {
+  opacity: .8;
+  margin-top: 6px;
+}
+
+/* CHAT BOX */
+.ai-chat-box {
+  margin-top: 20px;
+  background: rgba(10,20,60,.65);
+  border-radius: 20px;
+  padding: 16px;
+  height: calc(100vh - 260px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* MESSAGES */
+.ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.ai-message {
+  max-width: 75%;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  animation: msgIn .25s ease;
+}
+
+@keyframes msgIn {
+  from { opacity:0; transform: translateY(6px); }
+  to { opacity:1; transform:none; }
+}
+
+.ai-message strong {
+  font-size: 12px;
+  opacity: .8;
+}
+
+.ai-message p {
+  margin: 6px 0 0;
+}
+
+/* BOT */
+.ai-message.bot {
+  background: rgba(255,255,255,.12);
+  align-self: flex-start;
+}
+
+/* USER */
+.ai-message.user {
+  background: linear-gradient(90deg,#5c7cfa,#7950f2);
+  align-self: flex-end;
+}
+
+/* INPUT */
+.ai-input {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ai-input input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 16px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+
+.ai-input button {
+  border: none;
+  border-radius: 16px;
+  padding: 0 20px;
+  font-size: 18px;
+  cursor: pointer;
+  background: linear-gradient(90deg,#00e5ff,#2979ff);
+  color: #fff;
+  transition: .2s;
+}
+
+.ai-input button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+}

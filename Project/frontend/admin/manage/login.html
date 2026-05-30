@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xodimlar kirishi | Boshqarish paneli</title>
+  <link rel="stylesheet" href="manage.css" />
+  <style>
+    body.login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0c1222 0%, #1e3a5f 50%, #0f172a 100%);
+      margin: 0;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+    }
+    .login-card h1 { margin: 0 0 6px; font-size: 26px; color: #0f172a; }
+    .login-card .subtitle { color: #64748b; margin-bottom: 28px; font-size: 14px; }
+    .badge-secure {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #047857;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .form-field { margin-bottom: 18px; }
+    .form-field label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #334155; }
+    .input-wrap { position: relative; }
+    .form-field input {
+      width: 100%;
+      padding: 14px 44px 14px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 15px;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+    .form-field input:focus { outline: none; border-color: #2563eb; }
+    .toggle-pw {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-login:disabled { opacity: 0.6; cursor: not-allowed; }
+    .login-error {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .login-footer { margin-top: 24px; text-align: center; font-size: 13px; color: #64748b; }
+    .login-footer a { color: #2563eb; }
+    .pw-hint { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+  </style>
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="badge-secure">🔐 Himoyalangan kirish</div>
+    <h1>Boshqarish paneli</h1>
+    <p class="subtitle">Faqat administrator va o‘qituvchilar uchun</p>
+
+    <div id="loginError" class="login-error"></div>
+
+    <form id="loginForm" autocomplete="on">
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input type="email" id="email" required autocomplete="username" placeholder="admin@online.edu.uz" />
+      </div>
+      <div class="form-field">
+        <label for="password">Parol</label>
+        <div class="input-wrap">
+          <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••" minlength="8" />
+          <button type="button" class="toggle-pw" id="togglePw" aria-label="Parolni ko'rsatish">👁</button>
+        </div>
+        <p class="pw-hint">8+ belgi, katta/kichik harf, raqam va maxsus belgi</p>
+      </div>
+      <button type="submit" class="btn-login" id="loginBtn">Xavfsiz kirish</button>
+    </form>
+
+    <div class="login-footer">
+      <a href="/admin/index.html">← Ochiq saytga qaytish</a>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/api-admin.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const role = (params.get("role") || "admin").toLowerCase();
+      const isStudent = role === "student";
+      const title = document.querySelector("h1");
+      const subtitle = document.querySelector(".subtitle");
+      const btn = document.getElementById("loginBtn");
+
+      if (isStudent) {
+        document.title = "O‘quvchi kirishi | Tebis.Edu.uz";
+        if (title) title.textContent = "O‘quvchi kirishi";
+        if (subtitle) subtitle.textContent = "Kurslarni ko‘rish va o‘qish uchun";
+        if (btn) btn.textContent = "O‘quvchi sifatida kirish";
+        if (EduAPI.isStudentAuthenticated()) {
+          window.location.href = "/admin/index.html";
+          return;
+        }
+      } else {
+        const roleLabel = role === "teacher" ? "O‘qituvchi" : "Administrator";
+        document.title = `${roleLabel} kirishi | Tebis.Edu.uz`;
+        if (title) title.textContent = `${roleLabel} kirishi`;
+        if (subtitle) subtitle.textContent = "Boshqarish paneli uchun";
+        if (btn) btn.textContent = `${roleLabel} sifatida kirish`;
+        if (EduAdmin.isAuthenticated()) {
+          window.location.href = "/admin/manage/index.html";
+          return;
+        }
+      }
+
+      const roleBadge = document.querySelector(".badge-secure");
+      if (roleBadge) {
+        roleBadge.textContent = isStudent ? "🎓 O‘quvchi rejimi" : role === "teacher" ? "👩‍🏫 O‘qituvchi rejimi" : "🔐 Boshqaruv rejimi";
+      }
+
+      const form = document.getElementById("loginForm");
+      const errorEl = document.getElementById("loginError");
+      const loginBtn = document.getElementById("loginBtn");
+      const pw = document.getElementById("password");
+
+      document.getElementById("togglePw").onclick = () => {
+        pw.type = pw.type === "password" ? "text" : "password";
+      };
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorEl.style.display = "none";
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Tekshirilmoqda...";
+
+        try {
+          const email = document.getElementById("email").value.trim();
+          const password = pw.value;
+
+          if (isStudent) {
+            const data = await fetch(`${window.location.origin}/api/auth/login`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, password, type: "student" }),
+            }).then((r) => r.json());
+
+            if (!data.token) {
+              throw new Error(data.message || "Kirish amalga oshmadi");
+            }
+
+            EduAPI.setStudentAuth(data.token, data.user);
+            localStorage.setItem("loadPage", "student-dashboard");
+            window.location.href = "/admin/index.html";
+            return;
+          }
+
+          await EduAdmin.login(email, password, role === "teacher" ? "teacher" : "admin");
+          localStorage.setItem("loadPage", role === "teacher" ? "teacher-dashboard" : "dashboard");
+          window.location.href = "/admin/manage/index.html";
+        } catch (err) {
+          errorEl.textContent = err.message || "Kirish amalga oshmadi";
+          errorEl.style.display = "block";
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = isStudent
+            ? "O‘quvchi sifatida kirish"
+            : role === "teacher"
+              ? "O‘qituvchi sifatida kirish"
+              : "Administrator sifatida kirish";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

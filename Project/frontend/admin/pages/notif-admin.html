@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin e'lonlari | Tebis.Edu.uz</title>
+
+  <!-- Global CSS (sizda mavjud) -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="/frontend/admin/pages/notif-admin.css" />
+</head>
+
+<body>
+  <div class="ann-page" id="annPage">
+    <!-- HEADER -->
+    <header class="ann-header">
+      <div class="ann-title">
+        <div class="ann-badge">🔔</div>
+        <div>
+          <h1>Admin e'lonlari</h1>
+          <p>Platforma bo‘yicha e’lonlar: yaratish, boshqarish, filtr, eksport va arxiv</p>
+        </div>
+      </div>
+
+      <div class="ann-actions">
+        <button class="btn primary" id="btnNew">➕ Yangi e'lon</button>
+        <button class="btn soft" id="btnRefresh">🔄 Yangilash</button>
+        <button class="btn soft" id="btnMarkAllRead">✅ Hammasini o‘qilgan qilish</button>
+      </div>
+    </header>
+
+    <!-- TOOLBAR -->
+    <section class="ann-toolbar">
+      <div class="tool left">
+        <div class="field">
+          <label>Qidirish</label>
+          <input id="searchInput" type="text" placeholder="Sarlavha, matn, teg..." />
+        </div>
+
+        <div class="field">
+          <label>Status</label>
+          <select id="statusFilter">
+            <option value="all">Barchasi</option>
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Ustuvorlik</label>
+          <select id="priorityFilter">
+            <option value="all">Barchasi</option>
+            <option value="high">High</option>
+            <option value="normal">Normal</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Sort</label>
+          <select id="sortBy">
+            <option value="newest">Eng yangi</option>
+            <option value="oldest">Eng eski</option>
+            <option value="priority">Ustuvorlik bo‘yicha</option>
+            <option value="title">Sarlavha A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tool right">
+        <div class="date-box">
+          <div class="date-presets">
+            <button class="chip" data-range="7d">1 hafta</button>
+            <button class="chip" data-range="30d">1 oy</button>
+            <button class="chip" data-range="365d">1 yil</button>
+            <button class="chip chip-outline" data-range="custom">Custom</button>
+          </div>
+
+          <div class="date-custom" id="customRange">
+            <div class="field sm">
+              <label>Dan</label>
+              <input type="date" id="dateFrom" />
+            </div>
+            <div class="field sm">
+              <label>Gacha</label>
+              <input type="date" id="dateTo" />
+            </div>
+            <button class="btn soft" id="btnApplyDate">📅 Qo‘llash</button>
+          </div>
+        </div>
+
+        <div class="export-box">
+          <button class="btn soft" id="btnPDF">📄 PDF</button>
+          <button class="btn soft" id="btnXLS">📊 XLS</button>
+          <button class="btn soft" id="btnPrint">🖨️ Chop</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="ann-stats">
+      <div class="stat-card">
+        <div class="stat-k">Jami</div>
+        <div class="stat-v" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-k">Published</div>
+        <div class="stat-v" id="statPublished">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-k">Draft</div>
+        <div class="stat-v" id="statDraft">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-k">Archived</div>
+        <div class="stat-v" id="statArchived">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-k">O‘qilmagan</div>
+        <div class="stat-v" id="statUnread">0</div>
+      </div>
+    </section>
+
+    <!-- LIST -->
+    <section class="ann-list-wrap">
+      <div class="ann-list-head">
+        <div class="muted" id="listHint">0 ta e'lon</div>
+        <div class="bulk">
+          <button class="btn soft" id="btnBulkPublish">🚀 Publish (tanlangan)</button>
+          <button class="btn soft" id="btnBulkArchive">📦 Archive (tanlangan)</button>
+          <button class="btn danger" id="btnBulkDelete">🗑️ Delete (tanlangan)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ann-table" id="annTable">
+          <thead>
+            <tr>
+              <th style="width:38px;"><input type="checkbox" id="checkAll" /></th>
+              <th>Sarlavha</th>
+              <th style="width:140px;">Status</th>
+              <th style="width:120px;">Ustuvorlik</th>
+              <th style="width:160px;">Sana</th>
+              <th style="width:110px;">O‘qilgan</th>
+              <th style="width:220px;">Amallar</th>
+            </tr>
+          </thead>
+          <tbody id="annTbody">
+            <!-- JS to'ldiradi -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <h3 id="modalTitle">Yangi e'lon</h3>
+          <button class="icon-btn" id="btnCloseModal" title="Yopish">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="grid">
+            <div class="field">
+              <label>Sarlavha *</label>
+              <input id="mTitle" type="text" placeholder="Masalan: Server yangilanishi..." />
+            </div>
+
+            <div class="field">
+              <label>Status</label>
+              <select id="mStatus">
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Ustuvorlik</label>
+              <select id="mPriority">
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Teglar (vergul bilan)</label>
+              <input id="mTags" type="text" placeholder="yangilik, tizim, admin" />
+            </div>
+
+            <div class="field full">
+              <label>Matn *</label>
+              <textarea id="mBody" rows="6" placeholder="E'lon matni..."></textarea>
+            </div>
+          </div>
+
+          <div class="modal-foot">
+            <button class="btn soft" id="btnPreview">👁️ Oldindan ko‘rish</button>
+            <div class="spacer"></div>
+            <button class="btn soft" id="btnSaveDraft">💾 Draft saqlash</button>
+            <button class="btn primary" id="btnPublish">🚀 Publish</button>
+          </div>
+
+          <div class="preview" id="previewBox">
+            <div class="preview-head">Preview</div>
+            <div class="preview-body" id="previewBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast-stack" id="toastStack"></div>
+  </div>
+
+  <!-- Page JS -->
+  <script src="/frontend/admin/pages/notif-admin.js"></script>
+</body>
+</html>

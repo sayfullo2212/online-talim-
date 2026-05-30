@@ -1,0 +1,75 @@
+<div class="settings-page">
+
+<div class="settings-header">
+<h2>⚙️ Umumiy sozlamalar</h2>
+<p>Platformaning asosiy konfiguratsiyasi</p>
+</div>
+
+<div class="settings-grid">
+
+<div class="settings-card">
+
+<h3>Platforma ma'lumotlari</h3>
+
+<label>Platforma nomi</label>
+<input type="text" id="siteName">
+
+<label>Admin email</label>
+<input type="email" id="adminEmail">
+
+<label>Platforma tili</label>
+<select id="siteLanguage">
+<option value="uz">O'zbek</option>
+<option value="en">English</option>
+<option value="ru">Русский</option>
+</select>
+
+<label>Timezone</label>
+<select id="timezone">
+<option value="Asia/Tashkent">Asia/Tashkent</option>
+<option value="Europe/Moscow">Europe/Moscow</option>
+<option value="UTC">UTC</option>
+</select>
+
+</div>
+
+<div class="settings-card">
+
+<h3>Platforma boshqaruvi</h3>
+
+<label>
+<input type="checkbox" id="maintenanceMode">
+Maintenance mode
+</label>
+
+<label>
+<input type="checkbox" id="userRegistration">
+Foydalanuvchi ro'yxatdan o'tishi
+</label>
+
+<label>API kalit</label>
+<input type="text" id="apiKey">
+
+</div>
+
+<div class="settings-card">
+
+<h3>Logo</h3>
+
+<input type="file" id="logoUpload">
+
+<div class="logo-preview">
+<img id="logoPreview">
+</div>
+
+</div>
+
+</div>
+
+<div class="settings-actions">
+
+<button id="saveSettings">💾 Saqlash</button>
+
+</div>
+
+</div>

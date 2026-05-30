@@ -1,0 +1,79 @@
+<section class="docs-page">
+  <div class="docs-header">
+    <div>
+      <h2>📄 Kurs hujjatlari</h2>
+      <p>Kursga tegishli PDF, DOC, PPT va boshqa fayllarni boshqarish</p>
+    </div>
+  </div>
+
+  <div class="docs-toolbar">
+    <div class="docs-toolbar-actions">
+      <button class="btn primary" id="addDocBtn" type="button">📁 Hujjat yuklash</button>
+      <button class="btn danger" id="refreshDocs" type="button">🔄 Yangilash</button>
+    </div>
+    <div class="docs-toolbar-note" id="selectedDocCourseLabel">
+      Tanlangan kurs bo‘yicha hujjatlar ko‘rsatiladi
+    </div>
+  </div>
+
+  <div class="docs-upload-card hidden" id="docUploadCard">
+    <div class="docs-upload-head">
+      <div>
+        <h3>📁 Hujjat yuklash</h3>
+        <p>Kompyuteringizdagi faylni tanlang va tegishli kursga biriktiring.</p>
+      </div>
+      <div class="docs-badge">O‘qituvchi / Admin</div>
+    </div>
+
+    <form id="docUploadForm" class="docs-upload-form">
+      <label>
+        Kurs
+        <select id="docCourse" required></select>
+      </label>
+
+      <label>
+        Hujjat nomi
+        <input type="text" id="docTitle" placeholder="Masalan: HTML asoslari" required />
+      </label>
+
+      <label>
+        Izoh
+        <textarea id="docDescription" rows="3" placeholder="Ixtiyoriy qisqa tavsif"></textarea>
+      </label>
+
+      <label>
+        Fayl
+        <input
+          type="file"
+          id="docFile"
+          accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.zip,.rar"
+          required
+        />
+      </label>
+
+      <div class="docs-upload-actions">
+        <button class="btn success" id="uploadDocBtn" type="submit">Yuklash</button>
+        <button class="btn danger" id="resetDocForm" type="button">Tozalash</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="docs-table-wrapper">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nomi</th>
+          <th>Turi</th>
+          <th>Yuklangan sana</th>
+          <th>Amallar</th>
+        </tr>
+      </thead>
+      <tbody id="docsTable">
+        <!-- JS orqali to‘ldiriladi -->
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script src="/frontend/admin/pages/course-docs.js"></script>

@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="/frontend/admin/pages/teacher-dashboard.css">
+
+<section class="teacher-dashboard">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Teacher dashboard</div>
+      <h2 id="teacherName">O‘qituvchi paneli</h2>
+      <p>Kurs qo‘shish, mavjud kurslarni boshqarish va talabalaringizni ko‘rish.</p>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="localStorage.setItem('loadPage','courses-list');location.reload()">Kurs qo‘shish</button>
+      <button class="btn-soft" onclick="localStorage.setItem('loadPage','course-materials');location.reload()">Materiallar</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Mening kurslarim</h3>
+          <p>Tanlang va talabalarga qarang.</p>
+        </div>
+      </div>
+      <div id="teacherCourses" class="course-list"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Talabalar</h3>
+          <p id="selectedCourseTitle">Kurs tanlanmagan</p>
+        </div>
+      </div>
+      <div id="studentsPanel" class="students-panel">
+        <p class="empty-state">Chap tomondan biror kursni tanlang.</p>
+      </div>
+    </aside>
+  </div>
+</section>

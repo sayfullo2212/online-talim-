@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Natija paneli</title>
+
+  <!-- GLOBAL STYLE -->
+  <link rel="stylesheet" href="../style.css">
+
+  <!-- PAGE STYLE -->
+  <link rel="stylesheet" href="/frontend/admin/pages/test-results.css">
+</head>
+<body>
+
+<section class="result-page" id="resultPage">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>📊 Natija paneli</h1>
+    <p>Test natijalarini kuzatish, tahlil qilish va eksport qilish</p>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Jami testlar</h3>
+      <span id="statTotalTests">0</span>
+    </div>
+    <div class="stat-card success">
+      <h3>Muvaffaqiyatli</h3>
+      <span id="statPassed">0</span>
+    </div>
+    <div class="stat-card danger">
+      <h3>Yiqilgan</h3>
+      <span id="statFailed">0</span>
+    </div>
+    <div class="stat-card info">
+      <h3>O‘rtacha ball</h3>
+      <span id="statAverage">0%</span>
+    </div>
+  </div>
+
+  <!-- FILTER PANEL -->
+  <div class="filter-panel">
+    <input type="text" id="searchStudent" placeholder="👤 Talaba bo‘yicha qidirish">
+
+    <select id="filterSubject">
+      <option value="all">📘 Barcha fanlar</option>
+    </select>
+
+    <select id="filterTest">
+      <option value="all">📝 Barcha testlar</option>
+    </select>
+
+    <input type="date" id="dateFrom">
+    <input type="date" id="dateTo">
+
+    <button id="filterBtn" class="btn primary">🔍 Filtrlash</button>
+    <button id="resetBtn" class="btn">♻️ Tozalash</button>
+  </div>
+
+  <!-- ACTION BAR -->
+  <div class="action-bar">
+    <button class="btn success" id="exportExcel">📗 Excel</button>
+    <button class="btn danger" id="exportPDF">📕 PDF</button>
+    <button class="btn info" id="refreshResults">🔄 Yangilash</button>
+  </div>
+
+  <!-- RESULTS TABLE -->
+  <div class="table-wrapper">
+    <table class="result-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Talaba</th>
+          <th>Fan</th>
+          <th>Test</th>
+          <th>Ball</th>
+          <th>Foiz</th>
+          <th>Status</th>
+          <th>Sana</th>
+          <th>Amallar</th>
+        </tr>
+      </thead>
+      <tbody id="resultTableBody">
+        <!-- JS orqali to‘ldiriladi -->
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- PAGE SCRIPT -->
+  <script src="/frontend/admin/pages/test-results.js"></script>
+
+</body>
+</html>

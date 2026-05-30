@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xavfsizlik sozlamalari | Tebis.Edu.uz</title>
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="/frontend/admin/pages/security.css">
+</head>
+<body>
+
+<div class="security-page">
+
+  <header class="sec-header">
+    <div class="sec-title">
+      <div class="sec-icon">🔐</div>
+      <div>
+        <h1>Xavfsizlik sozlamalari</h1>
+        <p>Tizim xavfsizligini boshqarish va himoya darajasini sozlash</p>
+      </div>
+    </div>
+
+    <div class="security-level">
+      <span>Xavfsizlik darajasi:</span>
+      <div class="level-bar">
+        <div id="levelFill"></div>
+      </div>
+      <span id="levelText">—</span>
+    </div>
+  </header>
+
+  <!-- PASSWORD POLICY -->
+  <section class="card">
+    <h3>🔑 Parol siyosati</h3>
+    <div class="grid">
+      <label>Minimal uzunlik
+        <input type="number" id="minLength" min="6" max="32">
+      </label>
+
+      <label>Majburiy katta harf
+        <input type="checkbox" id="requireUpper">
+      </label>
+
+      <label>Majburiy raqam
+        <input type="checkbox" id="requireNumber">
+      </label>
+
+      <label>Majburiy maxsus belgi
+        <input type="checkbox" id="requireSymbol">
+      </label>
+    </div>
+  </section>
+
+  <!-- LOGIN PROTECTION -->
+  <section class="card">
+    <h3>🛡 Login himoyasi</h3>
+    <div class="grid">
+      <label>Maksimal login urinish
+        <input type="number" id="maxAttempts" min="3" max="20">
+      </label>
+
+      <label>Sessiya timeout (minut)
+        <input type="number" id="sessionTimeout" min="5" max="180">
+      </label>
+
+      <label>
+        <input type="checkbox" id="enable2FA">
+        2FA yoqish
+      </label>
+    </div>
+  </section>
+
+  <!-- IP CONTROL -->
+  <section class="card">
+    <h3>🌐 IP nazorati</h3>
+
+    <label>Whitelist (vergul bilan ajratib yozing)</label>
+    <textarea id="ipWhitelist" rows="3"></textarea>
+
+    <label>Blacklist (vergul bilan ajratib yozing)</label>
+    <textarea id="ipBlacklist" rows="3"></textarea>
+  </section>
+
+  <div class="save-section">
+    <button class="btn primary" id="saveSecurity">💾 Saqlash</button>
+  </div>
+
+</div>
+
+<script src="/frontend/admin/pages/security.js"></script>
+</body>
+</html>

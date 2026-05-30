@@ -1,0 +1,406 @@
+/* =========================================================
+   COURSE MATERIALS PAGE STYLES
+   Tebis.Edu.uz — Admin Panel
+========================================================= */
+
+/* =====================
+   ROOT VARIABLES
+===================== */
+:root {
+  --bg-main: linear-gradient(135deg, #3a1cdd, #1b0f5f);
+  --card-bg: rgba(10, 25, 60, 0.65);
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --text-main: #eaf1ff;
+  --text-muted: #9fb3ff;
+  --accent: #5ddcff;
+  --success: #2ecc71;
+  --danger: #ff5c5c;
+  --warning: #f1c40f;
+}
+
+/* =====================
+   PAGE ROOT
+===================== */
+.materials-page {
+  background: linear-gradient(135deg, rgba(30, 100, 80, .5) 0%, rgba(20, 80, 60, .4) 100%);
+  padding: 30px;
+  color: var(--text-main);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* =====================
+   HEADER
+===================== */
+.page-header {
+  margin-bottom: 25px;
+}
+
+.page-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #6fdcff, #9f7cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-header p {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* =====================
+   TOOLBAR
+===================== */
+.materials-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 25px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* INPUTS & SELECTS */
+.materials-toolbar input,
+.materials-toolbar select {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-glass);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--text-main);
+  font-size: 13px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.materials-toolbar input::placeholder {
+  color: #b6c5ff;
+}
+
+.materials-toolbar input:focus,
+.materials-toolbar select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(93, 220, 255, 0.25);
+}
+
+/* =====================
+   BUTTONS
+===================== */
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+  transition: 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #5ddcff, #8f6bff);
+  color: #0a1033;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(93, 220, 255, 0.45);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-glass);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-filter {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #052b1a;
+  font-weight: 600;
+}
+
+/* =====================
+   TABLE
+===================== */
+.materials-table-wrapper {
+  background: var(--card-bg);
+  border-radius: 18px;
+  border: 1px solid var(--border-glass);
+  overflow-x: auto;
+  backdrop-filter: blur(12px);
+}
+
+.materials-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.materials-table thead {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.materials-table th,
+.materials-table td {
+  padding: 14px 16px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.materials-table th {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.materials-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: 0.25s;
+}
+
+.materials-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* =====================
+   STATUS
+===================== */
+.status {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status.active {
+  background: rgba(46, 204, 113, 0.2);
+  color: var(--success);
+}
+
+.status.inactive {
+  background: rgba(255, 92, 92, 0.2);
+  color: var(--danger);
+}
+
+/* =====================
+   ACTION BUTTONS
+===================== */
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  transition: 0.25s;
+}
+
+.icon-btn:hover {
+  transform: scale(1.12);
+}
+
+.icon-btn.view:hover {
+  background: rgba(93, 220, 255, 0.35);
+}
+
+.icon-btn.edit:hover {
+  background: rgba(241, 196, 15, 0.35);
+}
+
+.icon-btn.delete:hover {
+  background: rgba(255, 92, 92, 0.4);
+}
+
+.table-note {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* =====================
+   EMPTY STATE
+===================== */
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.hidden {
+  display: none;
+}
+
+/* =====================
+   MODAL
+===================== */
+.material-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 8, 20, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.material-modal-card {
+  width: min(680px, 100%);
+  background: rgba(8, 18, 44, 0.98);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+  padding: 24px;
+}
+
+.material-modal-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.material-modal-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.material-modal-header p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.material-form {
+  display: grid;
+  gap: 14px;
+}
+
+.material-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.material-form input,
+.material-form select,
+.material-form textarea {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--text-main);
+  outline: none;
+}
+
+.material-form textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.material-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 900px) {
+  .materials-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .toolbar-left,
+  .toolbar-right {
+    flex-wrap: wrap;
+  }
+
+  .material-modal-card {
+    padding: 18px;
+  }
+}
+
+@media print {
+  .top-header,
+  .main-nav,
+  .footer-advanced,
+  .shell-actions,
+  .materials-toolbar,
+  .material-modal {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .materials-page {
+    padding: 0 !important;
+  }
+
+  .materials-table-wrapper {
+    box-shadow: none !important;
+    border: 1px solid #ddd;
+    overflow: visible !important;
+  }
+
+  .materials-table tbody tr {
+    transform: none !important;
+  }
+}

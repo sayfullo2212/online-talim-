@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rollar va huquqlar | Tebis.Edu.uz</title>
+
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="/frontend/admin/pages/roles.css" />
+</head>
+<body>
+
+<div class="roles-page">
+
+  <header class="rp-header">
+    <div class="rp-title">
+      <div class="rp-icon">🛡</div>
+      <div>
+        <h1>Rollar va huquqlar</h1>
+        <p>Role-based Access Control (RBAC) tizimi</p>
+      </div>
+    </div>
+
+    <div class="rp-actions">
+      <button class="btn primary" id="addRoleBtn">➕ Yangi rol</button>
+      <button class="btn soft" id="exportRoles">📤 Export JSON</button>
+      <button class="btn soft" id="importRoles">📥 Import JSON</button>
+    </div>
+  </header>
+
+  <!-- Role List -->
+  <section class="card role-list">
+    <h3>Rollar</h3>
+    <div id="roleList"></div>
+  </section>
+
+  <!-- Permission Matrix -->
+  <section class="card permission-matrix">
+    <h3>Huquqlar matritsasi</h3>
+    <div class="table-wrap">
+      <table id="permTable">
+        <thead>
+          <tr>
+            <th>Modul</th>
+            <th>Ko‘rish</th>
+            <th>Yaratish</th>
+            <th>Tahrirlash</th>
+            <th>O‘chirish</th>
+          </tr>
+        </thead>
+        <tbody id="permBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="roleModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Yangi rol</h3>
+        <button class="icon-btn" id="closeModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>Rol nomi</label>
+        <input type="text" id="roleNameInput" placeholder="Masalan: Editor" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn soft" id="cancelRole">Bekor</button>
+        <button class="btn primary" id="saveRole">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="/frontend/admin/pages/roles.js"></script>
+</body>
+</html>

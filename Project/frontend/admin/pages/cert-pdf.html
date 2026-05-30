@@ -1,0 +1,253 @@
+<!-- =========================================================
+  PDF YUKLAB OLISH — Admin Panel
+  File: pages/pdf-download.html
+========================================================= -->
+
+<!-- PAGE CSS (SPA ichida ham ishlaydi) -->
+<link rel="stylesheet" href="/frontend/admin/pages/cert-pdf.css" />
+
+<section class="pdf-page" id="pdfPage">
+  <header class="pdf-header">
+    <div class="pdf-title">
+      <div class="pdf-badge" aria-hidden="true">PDF</div>
+      <div>
+        <h1>PDF yuklab olish</h1>
+        <p>Talabalar sertifikatlari va hujjatlarini yuklash, ko‘rish, tartiblash va yuklab olish</p>
+      </div>
+    </div>
+
+    <div class="pdf-actions">
+      <button class="btn primary" id="btnUploadOpen" type="button">
+        <span class="btn-ico">⬆️</span> PDF yuklash
+      </button>
+      <button class="btn glass" id="btnRefresh" type="button">
+        <span class="btn-ico">🔄</span> Yangilash
+      </button>
+      <button class="btn glass" id="btnExportCsv" type="button">
+        <span class="btn-ico">📄</span> CSV
+      </button>
+      <button class="btn danger" id="btnBulkDelete" type="button">
+        <span class="btn-ico">🗑️</span> Tanlanganni o‘chirish
+      </button>
+    </div>
+  </header>
+
+  <!-- TOOLBAR -->
+  <div class="pdf-toolbar">
+    <div class="toolbar-left">
+      <div class="field">
+        <span class="field-ico">🔎</span>
+        <input id="qSearch" type="search" placeholder="Qidirish: nomi, kurs, talaba, raqam..." autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <span class="field-ico">🏷️</span>
+        <select id="filterType">
+          <option value="all">Barcha turlar</option>
+          <option value="certificate">Sertifikat PDF</option>
+          <option value="document">Hujjat PDF</option>
+          <option value="other">Boshqa PDF</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="field-ico">📅</span>
+        <select id="filterRange">
+          <option value="all">Barcha vaqt</option>
+          <option value="7d">Oxirgi 7 kun</option>
+          <option value="30d">Oxirgi 30 kun</option>
+          <option value="365d">Oxirgi 1 yil</option>
+          <option value="custom">Maxsus sana</option>
+        </select>
+      </div>
+
+      <div class="field range" id="customRange" hidden>
+        <input id="dateFrom" type="date" />
+        <span class="dash">—</span>
+        <input id="dateTo" type="date" />
+        <button class="btn mini" id="btnApplyRange" type="button">Qo‘llash</button>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <div class="field">
+        <span class="field-ico">↕️</span>
+        <select id="sortBy">
+          <option value="createdAt_desc">Sana (yangi → eski)</option>
+          <option value="createdAt_asc">Sana (eski → yangi)</option>
+          <option value="name_asc">Nomi (A→Z)</option>
+          <option value="name_desc">Nomi (Z→A)</option>
+          <option value="size_desc">Hajm (katta→kichik)</option>
+          <option value="size_asc">Hajm (kichik→katta)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="field-ico">📄</span>
+        <select id="pageSize">
+          <option value="8">8 / sahifa</option>
+          <option value="12" selected>12 / sahifa</option>
+          <option value="20">20 / sahifa</option>
+          <option value="50">50 / sahifa</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="pdf-stats">
+    <div class="stat">
+      <div class="stat-label">Jami fayl</div>
+      <div class="stat-value" id="stTotal">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Sertifikatlar</div>
+      <div class="stat-value" id="stCert">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Hujjatlar</div>
+      <div class="stat-value" id="stDoc">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Umumiy hajm</div>
+      <div class="stat-value" id="stSize">0 MB</div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="pdf-card">
+    <div class="card-head">
+      <div class="card-title">PDF kutubxona</div>
+      <div class="card-sub" id="tableHint">Filter va qidiruv natijalari shu yerda ko‘rinadi</div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="pdf-table" id="pdfTable">
+        <thead>
+          <tr>
+            <th class="col-check">
+              <input id="checkAll" type="checkbox" aria-label="Hammasini tanlash" />
+            </th>
+            <th>#</th>
+            <th>PDF nomi</th>
+            <th>Turi</th>
+            <th>Talaba / Kurs</th>
+            <th>Hajm</th>
+            <th>Yaratilgan</th>
+            <th>Status</th>
+            <th class="col-actions">Amallar</th>
+          </tr>
+        </thead>
+        <tbody id="pdfTbody">
+          <!-- JS render qiladi -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <div class="pager">
+        <button class="btn mini glass" id="btnPrev" type="button">◀</button>
+        <span class="pager-info" id="pagerInfo">1 / 1</span>
+        <button class="btn mini glass" id="btnNext" type="button">▶</button>
+      </div>
+
+      <div class="footer-right">
+        <span class="muted" id="rowsInfo">0 ta</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD MODAL -->
+  <div class="modal" id="uploadModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="1"></div>
+
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+      <div class="modal-head">
+        <h3 id="uploadTitle">PDF yuklash</h3>
+        <button class="icon-btn" type="button" data-close="1" aria-label="Yopish">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="grid-2">
+          <label class="form-field">
+            <span>PDF nomi</span>
+            <input id="upName" type="text" placeholder="Masalan: Sertifikat - 2025" />
+          </label>
+
+          <label class="form-field">
+            <span>Turi</span>
+            <select id="upType">
+              <option value="certificate">Sertifikat PDF</option>
+              <option value="document">Hujjat PDF</option>
+              <option value="other">Boshqa PDF</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Talaba ismi</span>
+            <input id="upStudent" type="text" placeholder="Ism Familiya" />
+          </label>
+
+          <label class="form-field">
+            <span>Kurs nomi</span>
+            <input id="upCourse" type="text" placeholder="Masalan: Frontend" />
+          </label>
+
+          <label class="form-field">
+            <span>PDF fayl</span>
+            <input id="upFile" type="file" accept="application/pdf" />
+            <small class="hint">Hozircha demo: fayl serverga yuborilmaydi (backend ulansa yuboramiz)</small>
+          </label>
+
+          <label class="form-field">
+            <span>Status</span>
+            <select id="upStatus">
+              <option value="active">Active</option>
+              <option value="draft">Draft</option>
+              <option value="archived">Archived</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn glass" id="btnUploadCancel" type="button" data-close="1">Bekor qilish</button>
+        <button class="btn primary" id="btnUploadSave" type="button">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW DRAWER -->
+  <aside class="drawer" id="previewDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-dclose="1"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true">
+      <div class="drawer-head">
+        <div>
+          <div class="drawer-title" id="pvTitle">Ko‘rish</div>
+          <div class="drawer-sub" id="pvSub">PDF preview</div>
+        </div>
+        <button class="icon-btn" type="button" data-dclose="1" aria-label="Yopish">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="preview-box">
+          <div class="preview-note">
+            <b>Preview (demo):</b> Backend ulanganida bu yerga real PDF preview (iframe/pdf.js) chiqadi.
+          </div>
+          <div class="preview-meta" id="pvMeta"></div>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <button class="btn glass" id="btnPvDownload" type="button">⬇️ Yuklab olish</button>
+        <button class="btn danger" id="btnPvDelete" type="button">🗑️ O‘chirish</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+</section>
+
+<!-- PAGE JS -->
+<script src="/frontend/admin/pages/cert-pdf.js"></script>

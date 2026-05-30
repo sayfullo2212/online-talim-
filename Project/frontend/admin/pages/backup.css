@@ -1,0 +1,91 @@
+.backup-page{
+background:linear-gradient(135deg, rgba(60, 60, 80, .5) 0%, rgba(40, 40, 60, .4) 100%);
+padding:30px;
+color:#eaf1ff;
+}
+
+.backup-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.backup-header h2{
+margin:0;
+font-size:26px;
+}
+
+.backup-actions{
+display:flex;
+gap:10px;
+}
+
+.backup-actions button{
+background:#5c7cfa;
+border:none;
+padding:8px 14px;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+.backup-stats{
+display:flex;
+gap:20px;
+margin-bottom:20px;
+}
+
+.stat-card{
+background:rgba(10,20,60,0.6);
+padding:20px;
+border-radius:14px;
+min-width:160px;
+text-align:center;
+}
+
+.stat-card h3{
+margin:0;
+font-size:28px;
+}
+
+.backup-table-wrapper{
+background:rgba(10,20,60,0.6);
+border-radius:14px;
+overflow:auto;
+}
+
+.backup-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.backup-table th,
+.backup-table td{
+padding:12px;
+text-align:center;
+}
+
+.backup-table thead{
+background:rgba(255,255,255,0.08);
+}
+
+.backup-table tbody tr:hover{
+background:rgba(255,255,255,0.05);
+}
+
+.btn-download{
+color:#40c4ff;
+cursor:pointer;
+}
+
+.btn-delete{
+color:#ff5252;
+cursor:pointer;
+}
+
+.btn-restore{
+color:#00e676;
+cursor:pointer;
+}

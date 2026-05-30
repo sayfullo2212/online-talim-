@@ -1,0 +1,33 @@
+<!-- =========================================================
+  KURS YANGILIKLARI — BILDIRISHNOMA
+  Tebis.Edu.uz | Admin Panel
+========================================================= -->
+
+<link rel="stylesheet" href="/frontend/admin/pages/notif-couse.css">
+
+<section class="updates-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1>📢 Kurs yangiliklari</h1>
+    <p>Kurslarga oid yangiliklar va e’lonlarni boshqarish</p>
+  </div>
+
+  <!-- ACTION BAR -->
+  <div class="action-bar">
+    <button class="btn primary" id="addUpdateBtn">➕ Yangilik qo‘shish</button>
+    <select id="filterStatus">
+      <option value="all">Barchasi</option>
+      <option value="active">Faol</option>
+      <option value="archived">Arxiv</option>
+    </select>
+  </div>
+
+  <!-- LIST -->
+  <div class="updates-list" id="updatesList">
+    <!-- JS orqali to‘ldiriladi -->
+  </div>
+
+</section>
+
+<script src="/frontend/admin/pages/notif-course.js"></script>

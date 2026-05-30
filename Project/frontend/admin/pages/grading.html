@@ -1,0 +1,59 @@
+<!-- BALL SYSTEM PAGE -->
+<link rel="stylesheet" href="/frontend/admin/pages/grading.css" />
+
+<div class="ball-page">
+  <!-- Header -->
+  <div class="page-header">
+    <h1>🎯 Ball tizimi</h1>
+    <p>Testlar va baholashlar bo‘yicha ballarni boshqarish</p>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="ball-stats">
+    <div class="stat-card info">
+      <span id="totalStudents">0</span>
+      <p>Talabalar</p>
+    </div>
+    <div class="stat-card success">
+      <span id="averageScore">0</span>
+      <p>O‘rtacha ball</p>
+    </div>
+    <div class="stat-card danger">
+      <span id="failedCount">0</span>
+      <p>Past natijalar</p>
+    </div>
+  </div>
+
+  <!-- Filter panel -->
+  <div class="filter-panel">
+    <input type="text" id="searchInput" placeholder="Talaba nomi bo‘yicha qidirish">
+    <select id="scoreFilter">
+      <option value="all">Barcha ballar</option>
+      <option value="high">90+</option>
+      <option value="medium">60–89</option>
+      <option value="low">0–59</option>
+    </select>
+    <button class="btn info" id="refreshBtn">🔄 Yangilash</button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper">
+    <table class="ball-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Talaba</th>
+          <th>Kurs</th>
+          <th>Test</th>
+          <th>Ball</th>
+          <th>Holat</th>
+        </tr>
+      </thead>
+      <tbody id="ballTableBody">
+        <!-- JS orqali to‘ldiriladi -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="/frontend/admin/pages/grading.js"></script>

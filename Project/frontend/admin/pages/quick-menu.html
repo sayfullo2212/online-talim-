@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Tezkor menyu</title>
+
+  <!-- Asosiy admin dizayni -->
+  <link rel="stylesheet" href="/frontend/admin/pages/quick.css">
+  <link rel="stylesheet" href="quick-menu.css">
+</head>
+<body>
+
+<h2>Tezkor menyu</h2>
+<p class="page-desc">
+  Eng ko‘p ishlatiladigan funksiyalar uchun tezkor boshqaruv paneli
+</p>
+
+<!-- ===== QUICK ACTION CARDS ===== -->
+<div class="overview-cards">
+
+  <div class="overview-card">
+    ➕
+    <strong>Yangi kurs</strong>
+    <p>Kurs yaratish va sozlash</p>
+    <button type="button" class="btn small" onclick="loadPage('courses-list')">Ochish</button>
+  </div>
+
+  <div class="overview-card">
+    📰
+    <strong>Yangi yangilik</strong>
+    <p>Saytga yangilik joylash</p>
+    <button type="button" class="btn small" onclick="loadPage('news')">Ochish</button>
+  </div>
+
+  <div class="overview-card">
+    🧪
+    <strong>Test qo‘shish</strong>
+    <p>Test va savollar yaratish</p>
+    <button type="button" class="btn small" onclick="loadPage('auto-tests')">Ochish</button>
+  </div>
+
+  <div class="overview-card">
+    🎓
+    <strong>Sertifikat</strong>
+    <p>Sertifikat generatsiyasi</p>
+    <button type="button" class="btn small" onclick="loadPage('cert-generate')">Ochish</button>
+  </div>
+
+  <div class="overview-card">
+    👥
+    <strong>Foydalanuvchi</strong>
+    <p>Yangi foydalanuvchi qo‘shish</p>
+    <button type="button" class="btn small" onclick="loadPage('users')">Ochish</button>
+  </div>
+
+  <div class="overview-card">
+    📊
+    <strong>Statistika</strong>
+    <p>Faollik va hisobotlar</p>
+    <button type="button" class="btn small" onclick="loadPage('courses-stats')">Ochish</button>
+  </div>
+
+</div>
+
+<!-- ===== SYSTEM QUICK STATUS ===== -->
+<h3>Tizim holati</h3>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Bo‘lim</th>
+      <th>Holat</th>
+      <th>Oxirgi amal</th>
+      <th>Sana</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>Kurslar</td>
+      <td class="ok">Faol</td>
+      <td>Yangi kurs qo‘shildi</td>
+      <td>2025-12-24</td>
+    </tr>
+
+    <tr>
+      <td>Yangiliklar</td>
+      <td class="ok">Faol</td>
+      <td>Yangilik tahrirlandi</td>
+      <td>2025-12-24</td>
+    </tr>
+
+    <tr>
+      <td>Testlar</td>
+      <td class="warn">Kutilmoqda</td>
+      <td>Test tekshiruvda</td>
+      <td>2025-12-23</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ===== QUICK INFO ===== -->
+<div class="overview-cards">
+
+  <div class="overview-card">
+    👁
+    <strong>Bugungi faollik</strong>
+    <p>Online foydalanuvchilar: <b>42</b></p>
+  </div>
+
+  <div class="overview-card">
+    🔔
+    <strong>Bildirishnomalar</strong>
+    <p>Yangi xabarlar: <b>7</b></p>
+  </div>
+
+  <div class="overview-card">
+    ⚙️
+    <strong>Tizim sozlamalari</strong>
+    <p>Oxirgi o‘zgarishlar</p>
+  </div>
+
+</div>
+
+<!-- ===== JS (KEYIN QO‘SHILADI) ===== -->
+<script src="/frontend/admin/pages/quick.js"></script>
+</body>
+</html>

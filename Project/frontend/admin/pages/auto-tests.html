@@ -1,0 +1,85 @@
+<!-- ===============================
+     AVTOMATIK TEST SAHIFASI
+     Tebis.Edu.uz Admin Panel
+================================ -->
+
+<div class="auto-test-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>🧠 Avtomatik testlar</h1>
+    <p>
+      Testlarni yaratish, boshqarish va avtomatik baholash
+    </p>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="test-toolbar">
+    <div class="left-tools">
+      <button class="btn primary" id="createTestBtn">➕ Yangi test</button>
+      <button class="btn secondary" id="importTestBtn">📥 Import</button>
+    </div>
+
+    <div class="right-tools">
+      <input
+        type="text"
+        id="testSearch"
+        placeholder="🔍 Test nomi bo‘yicha qidirish"
+      />
+
+      <select id="testStatusFilter">
+        <option value="">Barcha holatlar</option>
+        <option value="active">Faol</option>
+        <option value="draft">Qoralama</option>
+        <option value="archived">Arxiv</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- TEST LIST TABLE -->
+  <div class="test-table-wrapper">
+    <table class="test-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Test nomi</th>
+          <th>Fan</th>
+          <th>Savollar soni</th>
+          <th>Vaqt (daq)</th>
+          <th>Holat</th>
+          <th>Amallar</th>
+        </tr>
+      </thead>
+
+      <tbody id="testTableBody">
+        <!-- JS orqali to‘ldiriladi -->
+        <tr>
+          <td colspan="7" class="empty-row">
+            📭 Hozircha testlar mavjud emas
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- INFO PANEL -->
+  <div class="info-panel">
+    <div class="info-card">
+      <h3>📊 Statistik ma’lumot</h3>
+      <ul>
+        <li>Jami testlar: <strong id="statTotal">0</strong></li>
+        <li>Faol testlar: <strong id="statActive">0</strong></li>
+        <li>Arxivlangan: <strong id="statArchived">0</strong></li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>⚙️ Avtomatik baholash</h3>
+      <p>
+        Testlar avtomatik tarzda baholanadi,
+        natijalar real vaqtda saqlanadi.
+      </p>
+    </div>
+  </div>
+
+</div>

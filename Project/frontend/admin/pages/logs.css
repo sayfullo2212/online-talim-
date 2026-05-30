@@ -1,0 +1,76 @@
+.monitoring-page{
+  background:linear-gradient(135deg, rgba(60, 60, 80, .5) 0%, rgba(40, 40, 60, .4) 100%);
+  padding:30px;
+  color:#eaf1ff;
+}
+
+.monitor-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+
+.monitor-header h2{
+  margin:0;
+  font-size:26px;
+}
+
+.monitor-actions{
+  display:flex;
+  gap:10px;
+}
+
+.monitor-actions input,
+.monitor-actions select{
+  padding:8px 10px;
+  border-radius:8px;
+  border:none;
+}
+
+.monitor-actions button{
+  background:#5c7cfa;
+  color:white;
+  border:none;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.monitor-table-wrapper{
+  background:rgba(10,20,60,0.6);
+  border-radius:14px;
+  overflow:auto;
+}
+
+.monitor-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.monitor-table th,
+.monitor-table td{
+  padding:12px;
+  text-align:center;
+}
+
+.monitor-table thead{
+  background:rgba(255,255,255,0.08);
+}
+
+.monitor-table tbody tr:hover{
+  background:rgba(255,255,255,0.05);
+}
+
+.log-info{
+  color:#40c4ff;
+}
+
+.log-warning{
+  color:#ffc107;
+}
+
+.log-error{
+  color:#ff5252;
+}

@@ -1,0 +1,51 @@
+<link rel="stylesheet" href="/frontend/admin/pages/student-dashboard.css">
+
+<section class="student-dashboard">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Student portal</div>
+      <h2 id="studentName">Mening ta'lim panelim</h2>
+      <p id="studentIntro">Kurslarni tanlang, o'qing va o'z progressingizni kuzating.</p>
+    </div>
+    <div class="hero-stats">
+      <div><strong id="myCourseCount">0</strong><span>Mening kurslarim</span></div>
+      <div><strong id="catalogCount">0</strong><span>Barcha kurslar</span></div>
+      <div><strong id="enrolledCount">0</strong><span>Yozilganlar</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="panel catalog-panel">
+      <div class="panel-head">
+        <div>
+          <h3>Kurslar katalogi</h3>
+          <p>Har bir kursni ko'rish va boshlash mumkin.</p>
+        </div>
+        <input id="studentSearch" type="search" placeholder="Kurs nomi bo'yicha qidirish">
+      </div>
+      <div id="catalogGrid" class="catalog-grid"></div>
+    </section>
+
+    <aside class="panel detail-panel">
+      <div class="panel-head">
+        <div>
+          <h3>Tanlangan kurs</h3>
+          <p>Kurs tafsilotlari va yozilish holati.</p>
+        </div>
+      </div>
+      <div id="courseDetail" class="course-detail">
+        <p class="empty-state">Chap tomondan kurs tanlang.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="panel my-panel">
+    <div class="panel-head">
+      <div>
+        <h3>Mening kurslarim</h3>
+        <p>Yozilgan kurslar ro'yxati.</p>
+      </div>
+    </div>
+    <div id="myCoursesList" class="my-courses"></div>
+  </section>
+</section>

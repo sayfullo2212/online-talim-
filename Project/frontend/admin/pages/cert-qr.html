@@ -1,0 +1,60 @@
+<!-- =========================================================
+  QR KOD ORQALI TEKSHIRISH
+  Tebis.Edu.uz — Admin Panel
+========================================================= -->
+
+<link rel="stylesheet" href="/frontend/admin/pages/cert-qr.css">
+
+<section class="qr-page" id="qrPage">
+
+  <header class="qr-header">
+    <div class="qr-title">
+      <div class="qr-icon">🔍</div>
+      <div>
+        <h1>QR kod orqali tekshirish</h1>
+        <p>Sertifikat haqiqiyligini QR yoki kod orqali aniqlash</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CARD -->
+  <div class="qr-card">
+
+    <!-- INPUT PANEL -->
+    <div class="qr-inputs">
+      <div class="field">
+        <label>Sertifikat raqami</label>
+        <input id="certCode" type="text" placeholder="CERT-2025-001">
+      </div>
+
+      <div class="divider">yoki</div>
+
+      <div class="field">
+        <label>QR kod yuklash</label>
+        <input id="qrFile" type="file" accept="image/*">
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btnCheck">🔍 Tekshirish</button>
+        <button class="btn glass" id="btnReset">♻️ Tozalash</button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="qr-result hidden" id="qrResult">
+      <div class="result-box success" id="resultBox">
+        <h3 id="resTitle">Sertifikat topildi</h3>
+        <ul>
+          <li><b>Talaba:</b> <span id="resStudent"></span></li>
+          <li><b>Kurs:</b> <span id="resCourse"></span></li>
+          <li><b>Berilgan sana:</b> <span id="resDate"></span></li>
+          <li><b>Holati:</b> <span id="resStatus"></span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<script src="/frontend/admin/pages/cert-qr.js"></script>

@@ -1,0 +1,131 @@
+.roles-page{
+  background:linear-gradient(135deg, rgba(25, 50, 130, .5) 0%, rgba(50, 30, 100, .4) 100%);
+  padding:26px;
+  color:#eaf1ff;
+}
+
+.rp-header{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.rp-title{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.rp-icon{
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.1);
+}
+
+.rp-title h1{
+  margin:0;
+  font-size:28px;
+  font-weight:900;
+  background:linear-gradient(90deg,#6fdcff,#8a7cff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+.role-item{
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.role-item.active{
+  background:rgba(255,255,255,.05);
+}
+
+.btn{
+  border:none;
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.btn.primary{
+  background:linear-gradient(90deg,#50a0ff,#8a7cff);
+  color:#fff;
+}
+
+.btn.soft{
+  background:rgba(255,255,255,.08);
+  color:#fff;
+}
+
+.table-wrap{
+  overflow-x:auto;
+}
+
+#permTable{
+  width:100%;
+  border-collapse:collapse;
+}
+
+#permTable th,
+#permTable td{
+  padding:10px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  text-align:center;
+}
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-backdrop.show{
+  display:flex;
+}
+
+.modal{
+  background:#111b3a;
+  padding:20px;
+  border-radius:18px;
+  width:400px;
+}
+
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.modal-body input{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:10px;
+  border:none;
+}
+
+.modal-footer{
+  margin-top:15px;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}

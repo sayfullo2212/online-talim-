@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirish tanlash | Tebis.Edu.uz</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --panel: rgba(10, 18, 34, 0.9);
+      --line: rgba(255,255,255,0.12);
+      --text: #e5eefc;
+      --muted: #8fa3c8;
+      --blue: #4f8cff;
+      --green: #29c07a;
+      --gold: #ffbf47;
+      --red: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(79,140,255,0.18), transparent 34%),
+        radial-gradient(circle at top right, rgba(41,192,122,0.16), transparent 30%),
+        linear-gradient(180deg, #04101f 0%, #08111f 100%);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .shell {
+      width: min(1100px, 100%);
+      display: grid;
+      gap: 24px;
+    }
+    .hero {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: 0 20px 80px rgba(0,0,0,.35);
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(30px, 4vw, 48px); }
+    .hero p { margin: 0; color: var(--muted); max-width: 760px; line-height: 1.6; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      padding: 24px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(14px);
+      text-decoration: none;
+      color: inherit;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.24); background: rgba(255,255,255,0.06); }
+    .kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .title { font-size: 28px; margin: 10px 0 8px; }
+    .desc { color: var(--muted); line-height: 1.5; }
+    .cta { margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+    .admin { border-top: 4px solid var(--red); }
+    .teacher { border-top: 4px solid var(--gold); }
+    .student { border-top: 4px solid var(--green); }
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+      padding: 4px 8px 16px;
+    }
+    @media (max-width: 900px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="kicker">Tebis.Edu.uz</div>
+      <h1>Kirish turini tanlang</h1>
+      <p>
+        Tizimda 3 xil kirish mavjud: administrator, o‘qituvchi va o‘quvchi.
+        Administrator va o‘qituvchi boshqaruv paneliga kiradi, o‘quvchi esa kurslarni ko‘rish va o‘qish uchun portalga kiradi.
+      </p>
+    </section>
+
+    <section class="cards">
+      <a class="card admin" href="/admin/manage/login.html?role=admin">
+        <div>
+          <div class="kicker">Admin</div>
+          <div class="title">Administrator</div>
+          <div class="desc">Kurslar, foydalanuvchilar va tizim sozlamalarini boshqarish.</div>
+        </div>
+        <div class="cta">Kirish →</div>
+      </a>
+
+      <a class="card teacher" href="/admin/manage/login.html?role=teacher">
+        <div>
+          <div class="kicker">Teacher</div>
+          <div class="title">O‘qituvchi</div>
+          <div class="desc">Kurs qo‘shish, o‘z kurslaringiz va talabalaringizni ko‘rish.</div>
+        </div>
+        <div class="cta">Kirish →</div>
+      </a>
+
+      <a class="card student" href="/admin/manage/login.html?role=student">
+        <div>
+          <div class="kicker">Student</div>
+          <div class="title">O‘quvchi</div>
+          <div class="desc">Barcha kurslar ro‘yxati, kurs tafsilotlari va yozilish imkoniyati.</div>
+        </div>
+        <div class="cta">Kirish →</div>
+      </a>
+    </section>
+
+    <div class="note">Admin va teacher uchun kirish manage panelga, student uchun esa portalga olib boradi.</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!-- =========================================================
+  SERTIFIKATLAR SONI — HISOBOT
+  Tebis.Edu.uz | Admin Panel
+========================================================= -->
+
+<link rel="stylesheet" href="/frontend/admin/pages/cert-stats.css">
+
+<section class="cert-stats-page" id="certStats">
+
+  <header class="page-header">
+    <div class="icon">🎓</div>
+    <div>
+      <h1>Sertifikatlar soni</h1>
+      <p>Berilgan sertifikatlar bo‘yicha umumiy statistika va tahlil</p>
+    </div>
+  </header>
+
+  <!-- SUMMARY CARDS -->
+  <div class="stats-grid">
+    <div class="stat-card info">
+      <span id="totalCerts">0</span>
+      <p>Jami sertifikatlar</p>
+    </div>
+    <div class="stat-card success">
+      <span id="thisMonth">0</span>
+      <p>Bu oy berilgan</p>
+    </div>
+    <div class="stat-card warning">
+      <span id="thisYear">0</span>
+      <p>Bu yil berilgan</p>
+    </div>
+  </div>
+
+  <!-- FILTER PANEL -->
+  <div class="filter-panel">
+    <input type="text" id="searchStudent" placeholder="👤 Talaba nomi">
+    <select id="courseFilter">
+      <option value="all">Barcha kurslar</option>
+      <option value="Web Dasturlash">Web Dasturlash</option>
+      <option value="AI">Sun’iy intellekt</option>
+      <option value="Python">Python</option>
+    </select>
+    <button class="btn primary" id="refreshBtn">🔄 Yangilash</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrapper">
+    <table class="cert-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Talaba</th>
+          <th>Kurs</th>
+          <th>Sertifikat raqami</th>
+          <th>Berilgan sana</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="certTable">
+        <!-- JS orqali -->
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<script src="/frontend/admin/pages/cert-stats.js"></script>

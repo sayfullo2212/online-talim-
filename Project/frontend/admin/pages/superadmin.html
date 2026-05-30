@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Superadmin | Tebis.Edu.uz</title>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="/frontend/admin/pages/superadmin.css" />
+</head>
+<body>
+  <div class="sa-page" id="saPage">
+    <!-- Header -->
+    <header class="sa-header">
+      <div class="sa-title">
+        <div class="sa-badge">🛡️</div>
+        <div>
+          <h1>Superadmin</h1>
+          <p>Tizimning eng yuqori darajadagi boshqaruvi: xavfsizlik, rollar, monitoring va servis rejimi</p>
+        </div>
+      </div>
+
+      <div class="sa-actions">
+        <button class="btn primary" id="saBtnNewAdmin">➕ Admin qo‘shish</button>
+        <button class="btn soft" id="saBtnRefresh">🔄 Yangilash</button>
+        <button class="btn danger" id="saBtnLockdown">🚨 Lockdown</button>
+      </div>
+    </header>
+
+    <!-- Top grid -->
+    <section class="sa-grid">
+      <!-- Profile card -->
+      <div class="card sa-card">
+        <div class="card-head">
+          <div class="card-title">Superadmin profili</div>
+          <div class="pill">ROOT</div>
+        </div>
+
+        <div class="profile">
+          <div class="avatar" id="saAvatar">SO</div>
+          <div class="pinfo">
+            <div class="pname" id="saName">Nurimova Sitora</div>
+            <div class="pmeta">
+              <span class="tag">Login: <b id="saLogin">superadmin</b></span>
+              <span class="tag">Email: <b id="saEmail">admin_onlayn.edu.uz</b></span>
+            </div>
+            <div class="pmeta">
+              <span class="tag">Oxirgi kirish: <b id="saLastLogin">—</b></span>
+              <span class="tag">Sessiyalar: <b id="saSessions">0</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="mini-actions">
+          <button class="btn soft" id="saBtnEditProfile">✏️ Profil</button>
+          <button class="btn soft" id="saBtnRotateKeys">🔑 Kalitlarni yangilash</button>
+          <button class="btn soft" id="saBtnEndSessions">⛔ Sessiyalarni yakunlash</button>
+        </div>
+      </div>
+
+      <!-- Security status -->
+      <div class="card sa-card">
+        <div class="card-head">
+          <div class="card-title">Xavfsizlik holati</div>
+          <div class="pill" id="saRiskPill">NORMAL</div>
+        </div>
+
+        <div class="security-grid">
+          <div class="sec-item">
+            <div class="sec-k">2FA</div>
+            <div class="sec-v" id="sa2fa">OFF</div>
+            <button class="tiny" id="saToggle2fa">Yoqish/O‘chirish</button>
+          </div>
+          <div class="sec-item">
+            <div class="sec-k">IP Lock</div>
+            <div class="sec-v" id="saIpLock">OFF</div>
+            <button class="tiny" id="saToggleIp">Yoqish/O‘chirish</button>
+          </div>
+          <div class="sec-item">
+            <div class="sec-k">Audit</div>
+            <div class="sec-v" id="saAudit">ON</div>
+            <button class="tiny" id="saToggleAudit">Yoqish/O‘chirish</button>
+          </div>
+          <div class="sec-item">
+            <div class="sec-k">Maintenance</div>
+            <div class="sec-v" id="saMaint">OFF</div>
+            <button class="tiny" id="saToggleMaint">Yoqish/O‘chirish</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="quick-ops">
+          <button class="btn soft" id="saBtnBackup">💾 Backup olish</button>
+          <button class="btn soft" id="saBtnExport">📦 Export sozlama</button>
+          <button class="btn soft" id="saBtnPolicy">📜 Policy</button>
+        </div>
+      </div>
+
+      <!-- System health -->
+      <div class="card sa-card">
+        <div class="card-head">
+          <div class="card-title">Tizim holati</div>
+          <div class="pill pill-blue">LIVE</div>
+        </div>
+
+        <div class="health">
+          <div class="meter">
+            <div class="meter-k">CPU</div>
+            <div class="bar"><span id="saCpuBar"></span></div>
+            <div class="meter-v" id="saCpuTxt">0%</div>
+          </div>
+          <div class="meter">
+            <div class="meter-k">RAM</div>
+            <div class="bar"><span id="saRamBar"></span></div>
+            <div class="meter-v" id="saRamTxt">0%</div>
+          </div>
+          <div class="meter">
+            <div class="meter-k">Disk</div>
+            <div class="bar"><span id="saDiskBar"></span></div>
+            <div class="meter-v" id="saDiskTxt">0%</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="mini-actions">
+          <button class="btn soft" id="saBtnPing">📡 Ping tekshirish</button>
+          <button class="btn soft" id="saBtnClearCache">🧹 Cache tozalash</button>
+          <button class="btn soft" id="saBtnRestartUi">♻️ UI restart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audit section -->
+    <section class="card sa-card">
+      <div class="card-head">
+        <div class="card-title">Audit log</div>
+        <div class="tools">
+          <div class="field">
+            <input id="saSearch" type="text" placeholder="Qidirish: user, action, ip..." />
+          </div>
+          <div class="field">
+            <select id="saLevel">
+              <option value="all">Barchasi</option>
+              <option value="info">Info</option>
+              <option value="warn">Warn</option>
+              <option value="danger">Danger</option>
+            </select>
+          </div>
+          <button class="btn soft" id="saBtnAddLog">➕ Test log</button>
+          <button class="btn danger" id="saBtnClearLog">🗑️ Tozalash</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="sa-table">
+          <thead>
+            <tr>
+              <th style="width:170px">Vaqt</th>
+              <th style="width:120px">Daraja</th>
+              <th style="width:180px">User</th>
+              <th>Harakat</th>
+              <th style="width:150px">IP</th>
+            </tr>
+          </thead>
+          <tbody id="saTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="sa-modal-backdrop" id="saModal">
+      <div class="sa-modal" role="dialog" aria-modal="true">
+        <div class="m-head">
+          <div class="m-title" id="saModalTitle">Admin qo‘shish</div>
+          <button class="icon-btn" id="saModalClose">✕</button>
+        </div>
+
+        <div class="m-body">
+          <div class="m-grid">
+            <div class="field">
+              <label>F.I.Sh</label>
+              <input id="mFullname" type="text" placeholder="Ism Familiya" />
+            </div>
+            <div class="field">
+              <label>Login</label>
+              <input id="mLogin" type="text" placeholder="admin_login" />
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input id="mEmail" type="email" placeholder="admin@tebis.edu.uz" />
+            </div>
+            <div class="field">
+              <label>Rol</label>
+              <select id="mRole">
+                <option value="admin">Admin</option>
+                <option value="moderator">Moderator</option>
+                <option value="viewer">Viewer</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Izoh</label>
+              <textarea id="mNote" rows="4" placeholder="Yangi admin uchun izoh..."></textarea>
+            </div>
+          </div>
+
+          <div class="m-foot">
+            <button class="btn soft" id="saModalCancel">Bekor qilish</button>
+            <button class="btn primary" id="saModalSave">Saqlash</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-stack" id="saToast"></div>
+  </div>
+
+  <!-- Page JS -->
+  <script src="/frontend/admin/pages/subjects.js"></script>
+</body>
+</html>

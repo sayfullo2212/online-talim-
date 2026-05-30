@@ -1,0 +1,115 @@
+/* =========================================================
+   RESOURCE UPDATES — ADMIN
+========================================================= */
+
+.resource-page {
+  background: linear-gradient(135deg, rgba(120, 40, 80, .5) 0%, rgba(100, 30, 60, .4) 100%);
+  padding: 30px;
+  color: #eaf1ff;
+  animation: fadeIn .5s ease;
+}
+
+/* HEADER */
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(90deg,#6fdcff,#8a7cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-header p {
+  margin-top: 6px;
+  opacity: .8;
+}
+
+/* ACTION BAR */
+.action-bar {
+  margin: 25px 0;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.action-bar select {
+  background: rgba(255,255,255,.08);
+  border: none;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  outline: none;
+}
+
+/* GRID */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.resource-card {
+  background: rgba(10,20,60,.65);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 0 25px rgba(0,0,0,.35);
+  transition: .25s;
+}
+
+.resource-card:hover {
+  transform: translateY(-4px);
+}
+
+.resource-card h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.resource-card p {
+  font-size: 14px;
+  opacity: .85;
+}
+
+.resource-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 12px;
+  opacity: .7;
+}
+
+/* TYPE BADGES */
+.type {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.type.video { background:#ff9100; color:#000; }
+.type.document { background:#40c4ff; color:#000; }
+.type.audio { background:#00e676; color:#000; }
+
+/* BUTTON */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn.primary {
+  background:#5c7cfa;
+  color:#fff;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.4);
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity:0; transform: translateY(10px); }
+  to { opacity:1; transform:none; }
+}

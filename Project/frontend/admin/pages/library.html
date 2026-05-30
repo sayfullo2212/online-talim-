@@ -1,0 +1,43 @@
+<!-- ===============================
+  RESURSLAR KUTUBXONASI
+  Tebis.Edu.uz | Admin Panel
+================================ -->
+
+<div class="library-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1>📚 Resurslar kutubxonasi</h1>
+    <p>
+      Tizimdagi barcha o‘quv resurslarini (PDF, video, audio, havola)
+      markazlashgan holda boshqarish
+    </p>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="library-toolbar">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="🔍 Resurs nomi bo‘yicha qidirish..."
+    />
+
+    <select id="typeFilter">
+      <option value="all">Barcha turlar</option>
+      <option value="pdf">📄 PDF</option>
+      <option value="video">🎥 Video</option>
+      <option value="audio">🎧 Audio</option>
+      <option value="link">🔗 Havola</option>
+    </select>
+
+    <button class="btn primary" id="addResourceBtn">
+      ➕ Resurs qo‘shish
+    </button>
+  </div>
+
+  <!-- Resource Grid -->
+  <div class="library-grid" id="libraryGrid">
+    <!-- JS orqali to‘ldiriladi -->
+  </div>
+
+</div>

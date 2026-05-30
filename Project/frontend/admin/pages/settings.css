@@ -1,0 +1,62 @@
+.settings-page{
+background:linear-gradient(135deg, rgba(25, 50, 130, .5) 0%, rgba(50, 30, 100, .4) 100%);
+padding:30px;
+color:#eaf1ff;
+}
+
+.settings-header{
+margin-bottom:20px;
+}
+
+.settings-header h2{
+margin:0;
+font-size:26px;
+}
+
+.settings-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+
+.settings-card{
+background:rgba(10,20,60,0.6);
+padding:20px;
+border-radius:14px;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.settings-card h3{
+margin-top:0;
+}
+
+.settings-card input,
+.settings-card select{
+padding:8px;
+border-radius:8px;
+border:none;
+}
+
+.logo-preview{
+margin-top:10px;
+}
+
+.logo-preview img{
+max-width:120px;
+border-radius:8px;
+}
+
+.settings-actions{
+margin-top:20px;
+}
+
+.settings-actions button{
+background:#5c7cfa;
+border:none;
+padding:10px 18px;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}

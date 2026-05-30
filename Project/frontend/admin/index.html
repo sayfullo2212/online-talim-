@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onlayn ta'lim.Edu.uz | Ochiq platforma</title>
+  <link rel="stylesheet" href="/frontend/admin/style.css">
+  <!-- PAGE STYLES -->
+<link rel="stylesheet" href="pages/library.css">
+<link rel="stylesheet" href="pages/notif-resource.css">
+<link rel="stylesheet" href="pages/notif-test.css">
+<link rel="stylesheet" href="pages/logs.css">
+<link rel="stylesheet" href="pages/backup.css">
+<link rel="stylesheet" href="pages/settings.css">
+<link rel="stylesheet" href="pages/gamification.css">
+<link rel="stylesheet" href="pages/forum.css">
+<link rel="stylesheet" href="pages/course-docs.css">
+<link rel="stylesheet" href="pages/course-videos.css">
+<link rel="stylesheet" href="pages/course-audio.css">
+<link rel="stylesheet" href="pages/course-tasks.css">
+<link rel="stylesheet" href="pages/course-tests.css">
+</head>
+<body class="public-shell">
+
+<!-- ================= HEADER ================= -->
+<header class="top-header">
+  <div class="logo">
+    <h1>Onlayn ta'lim platformasi.Edu.uz</h1>
+  </div>
+  <div class="shell-actions">
+    <button type="button" class="shell-btn" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false">☰ Menu</button>
+    <div class="profile-wrap">
+      <button type="button" class="shell-btn" id="profileToggle" aria-label="Profil oynasini ochish" aria-expanded="false">👤 Profil</button>
+      <div class="profile-dropdown" id="profileMenu" aria-hidden="true">
+        <div class="profile-head">
+          <div class="avatar" id="profileAvatar">U</div>
+          <div>
+            <strong id="profileName">Mehmon</strong>
+            <span id="profileRole">Kirish kerak</span>
+          </div>
+        </div>
+        <div class="profile-email" id="profileEmail">Login qilish yoki profilni tanlash uchun oching</div>
+        <div class="profile-actions profile-guest" id="profileGuestActions">
+          <a href="/admin/manage/login.html?role=admin" class="profile-link">Admin kirish</a>
+          <a href="/admin/manage/login.html?role=teacher" class="profile-link">O‘qituvchi</a>
+          <a href="/admin/manage/login.html?role=student" class="profile-link">O‘quvchi</a>
+        </div>
+        <div class="profile-actions profile-auth" id="profileAuthActions">
+          <button type="button" class="profile-link danger hidden" id="profileLogoutBtn">Chiqish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= NAVIGATION ================= -->
+<nav class="main-nav" id="shellNav">
+  <ul class="menu">
+
+    <!-- ASOSIY -->
+    <li>
+      <a href="#" onclick="loadPage('dashboard')">Asosiy (Home)</a>
+      <ul>
+        <li><a href="#" onclick="loadPage('overview')">Sayt haqida umumiy ko‘rinish</a></li>
+        <li><a href="#" onclick="loadPage('news')">So‘nggi yangiliklar</a></li>
+        <li><a href="#" onclick="loadPage('quick-menu')">Tezkor menyu</a></li>
+        <li><a href="#" onclick="loadPage('statistics')">Statistika paneli</a></li>
+      </ul>
+    </li>
+
+    <!-- KURSLAR -->
+    <li>
+      <a href="#">Kurslar (Courses)</a>
+      <ul>
+        <li><a href="#" onclick="loadPage('courses-list')">Kurslar ro‘yxati</a></li>
+        <li><a href="#" onclick="loadPage('course-materials')">Kurs materiallari</a></li>
+        <li>
+          <a href="#">Kurs materiallari</a>
+          <ul>
+            <li><a href="#" onclick="loadPage('course-docs')">Hujjatlar</a></li>
+            <li><a href="#" onclick="loadPage('course-videos')">Video darslar</a></li>
+            <li><a href="#" onclick="loadPage('course-audio')">Audio materiallar</a></li>
+            <li><a href="#" onclick="loadPage('course-tasks')">Amaliy topshiriqlar</a></li>
+            <li><a href="#" onclick="loadPage('course-tests')">Testlar</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <!-- RESURSLAR -->
+    <li>
+      <a href="#">Resurslar</a>
+      <ul>
+        <li><a href="#" onclick="loadPage('subjects')">Fanlar ro‘yxati</a></li>
+        <li><a href="#" onclick="loadPage('library')">Resurslar kutubxonasi</a></li>
+      </ul>
+    </li>
+
+    <!-- TESTLAR -->
+    <li>
+      <a href="#">Testlar</a>
+      <ul>
+        <li><a href="#" onclick="loadPage('auto-tests')">Avtomatik test</a></li>
+        <li><a href="#" onclick="loadPage('test-results')">Natija paneli</a></li>
+        <li><a href="#" onclick="loadPage('grading')">Ball tizimi</a></li>
+      </ul>
+    </li>
+
+    <!-- SERTIFIKATLAR -->
+    <li>
+      <a href="#">Sertifikatlar</a>
+      <ul>
+        <li><a href="#" onclick="loadPage('cert-generate')">Sertifikat generatsiyasi</a></li>
+        <li><a href="#" onclick="loadPage('cert-pdf')">PDF yuklab olish</a></li>
+        <li><a href="#" onclick="loadPage('cert-qr')">QR kod orqali tekshirish</a></li>
+        <li><a href="#" onclick="loadPage('cert-linkedin')">LinkedIn integratsiyasi</a></li>
+      </ul>
+    </li>
+
+    <!-- HISOBOT -->
+    <li>
+      <a href="#">Hisobot</a>
+      <ul>
+        <li><a href="#" onclick="loadPage('users')">Foydalanuvchilar soni</a></li>
+        <li><a href="#" onclick="loadPage('courses-stats')">Kurslar statistikasi</a></li>
+        <li><a href="#" onclick="loadPage('cert-stats')">Sertifikatlar soni</a></li>
+        <li><a href="#" onclick="loadPage('personal-activity')">Shaxsiy o‘quv faoliyati</a></li>
+      </ul>
+    </li>
+
+    <!-- CHAT -->
+    <li>
+      <a href="#">Chat</a>
+      <ul>
+        <li><a href="#" onclick="loadPage('chat-simple')">Oddiy chat</a></li>
+        <li><a href="#" onclick="loadPage('chat-groups')">Guruh chatlari</a></li>
+        <li><a href="#" onclick="loadPage('chat-ai')">AI Chatbot yordamchisi</a></li>
+      </ul>
+    </li>
+
+    <!-- BILDIRISHNOMALAR -->
+    <li>
+      <a href="#">Bildirishnomalar</a>
+      <ul>
+        <li><a href="#" onclick="loadPage('notif-course')">Kurs yangiligi</a></li>
+        <li><a href="#" onclick="loadPage('notif-resource')">Resurs yangiligi</a></li>
+        <li><a href="#" onclick="loadPage('notif-test')">Test natijalari</a></li>
+        <li><a href="#" onclick="loadPage('notif-admin')">Admin e’lonlari</a></li>
+      </ul>
+    </li>
+
+    <!-- TIZIM -->
+    <li>
+      <a href="#">Tizim</a>
+      <ul>
+        <li><a href="#" onclick="loadPage('superadmin')">Superadmin</a></li>
+        <li><a href="#" onclick="loadPage('admin')">Admin</a></li>
+        <li><a href="#" onclick="loadPage('users')">Foydalanuvchilar ro‘yxati</a></li>
+        <li><a href="#" onclick="loadPage('roles')">Rollar va huquqlar</a></li>
+        <li><a href="#" onclick="loadPage('security')">Xavfsizlik sozlamalari</a></li>
+        <li><a href="#" onclick="loadPage('logs')">Tizim monitoringi (Loglar)</a></li>
+        <li><a href="#" onclick="loadPage('backup')">Zaxira nusxa olish (Backup)</a></li>
+        <li><a href="#" onclick="loadPage('settings')">Umumiy sozlamalar</a></li>
+      </ul>
+    </li>
+
+    <!-- FAOLLIK -->
+    <li>
+      <a href="#">Faollik</a>
+      <ul>
+        <li><a href="#" onclick="loadPage('gamification')">Gamifikatsiya</a></li>
+        <li><a href="#" onclick="loadPage('forum')">Forum</a></li>
+      </ul>
+    </li>
+
+  </ul>
+</nav>
+
+<!-- ================= MAIN CONTENT ================= -->
+<main id="content">
+  <!-- pages/*.html shu yerga yuklanadi -->
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer-advanced">
+
+  <div class="footer-top">
+    <!-- Tizim haqida -->
+    <div class="footer-block">
+      <h4>Tizim haqida</h4>
+      <p>
+        Tebis.Edu.uz — OTMlar uchun mo‘ljallangan web-ilovali
+        axborot tizimi. Platforma o‘quv jarayonlarini
+        raqamlashtirish va monitoring qilishga xizmat qiladi.
+      </p>
+    </div>
+
+    <!-- Tizim yadrosi -->
+    <div class="footer-block">
+      <h4>Tizim yadrosi</h4>
+      <ul>
+        <li>Frontend: HTML5, CSS3, JavaScript</li>
+        <li>Backend: Node.js (REST API)</li>
+        <li>Ma’lumotlar bazasi: SQLite + Prisma ORM</li>
+        <li>Arxitektura: Modular / SPA</li>
+      </ul>
+    </div>
+
+    <!-- Tizim URL -->
+    <div class="footer-block">
+      <h4>Tizim manzillari</h4>
+      <ul>
+        <li>🌐 Asosiy URL: <strong>https://online_ta'lim.edu.uz</strong></li>
+        <li>🔐 Admin panel: <strong>/admin</strong></li>
+        <li>👤 Foydalanuvchi paneli: <strong>/users</strong></li>
+        <li>📡 API: <strong>/api</strong></li>
+      </ul>
+    </div>
+
+    <!-- Ijtimoiy tarmoqlar -->
+    <div class="footer-block">
+      <h4>Ijtimoiy tarmoqlar</h4>
+      <div class="social-links">
+        <a href="#">🌐 Website</a>
+        <a href="#">📘 Facebook</a>
+        <a href="#">📸 Instagram</a>
+        <a href="#">💼 LinkedIn</a>
+        <a href="#">✈️ Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pastki texnik qism -->
+  <div class="footer-bottom">
+    <div class="footer-left">
+      <p>
+        © 202 online_ta'lim.Edu.uz — Barcha huquqlar himoyalangan.
+      </p>
+      <p class="small">
+        Dastur versiyasi: <strong>1.4.4</strong> |
+        UID: <strong>312</strong>
+      </p>
+    </div>
+
+    <div class="footer-center">
+      <p class="small">
+        Sana: <strong>23.12.2025</strong> |
+        Vaqt: <strong>14:34:36</strong>
+      </p>
+      <p class="status online">
+        ● Online
+      </p>
+      <!-- Agar offline bo‘lsa:
+      <p class="status offline">● Offline</p>
+      -->
+    </div>
+
+    <div class="footer-right">
+      <p class="small">
+        Tizim holati: <strong>Faol</strong>
+      </p>
+      <p class="small">
+        Oxirgi yangilanish: <strong>Admin tomonidan</strong>
+      </p>
+    </div>
+  </div>
+
+</footer>
+
+<script src="js/api-public.js"></script>
+<script src="js/api.js"></script>
+<script src="js/view-data.js"></script>
+<script src="js/page-inits.js"></script>
+<script src="/frontend/admin/script.js"></script>
+<script src="pages/dashboard.js"></script>
+<script src="pages/student-dashboard.js"></script>
+<script src="pages/courses-list.js"></script>
+<script src="pages/users.js"></script>
+<script src="pages/courses-stats.js"></script>
+<script src="pages/quick.js"></script>
+<script src="pages/news.js"></script>
+<script src="pages/overview.js"></script>
+<script src="pages/course-materials.js"></script>
+<script src="pages/library.js"></script>
+<script src="pages/auto-tests.js"></script>
+<script src="pages/notif-resource.js"></script>
+<script src="pages/notif-test.js"></script>
+<script src="pages/logs.js"></script>
+<script src="pages/backup.js"></script>
+<script src="pages/settings.js"></script>
+<script src="pages/gamification.js"></script>
+<script src="pages/forum.js"></script>
+<script src="pages/course-docs.js"></script>
+<script src="pages/course-videos.js"></script>
+<script src="pages/course-audio.js"></script>
+<script src="pages/course-tasks.js"></script>
+<script src="pages/course-test.js"></script>
+<script src="pages/chat-simple.js"></script>
+<script src="pages/chat-groups.js"></script>
+<script src="pages/chat-ai.js"></script>
+</body>
+</html>

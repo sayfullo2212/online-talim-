@@ -1,0 +1,71 @@
+<!-- =========================================================
+  GURUH CHATLARI
+  Tebis.Edu.uz | Admin Panel
+========================================================= -->
+
+<link rel="stylesheet" href="/frontend/admin/pages/chat-groups.css">
+
+<section class="group-chat-page">
+
+  <!-- GROUP LIST -->
+  <aside class="group-list">
+    <div class="group-header">
+      <h3>👥 Guruhlar</h3>
+      <button class="btn-create">＋</button>
+    </div>
+
+    <input type="text" placeholder="🔍 Guruh qidirish..." id="groupSearch">
+
+    <ul id="groupList">
+      <li class="active">
+        <strong>Web Dasturlash</strong>
+        <small>12 ishtirokchi</small>
+      </li>
+      <li>
+        <strong>Sun’iy intellekt</strong>
+        <small>8 ishtirokchi</small>
+      </li>
+      <li>
+        <strong>Ma’lumotlar bazasi</strong>
+        <small>10 ishtirokchi</small>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- CHAT AREA -->
+  <div class="group-chat-box">
+
+    <header class="group-chat-header">
+      <div>
+        <h2>Web Dasturlash</h2>
+        <span>12 ishtirokchi</span>
+      </div>
+      <button class="btn-members">👤 A’zolar</button>
+    </header>
+
+    <div class="group-messages" id="groupMessages">
+
+      <div class="group-message received">
+        <strong>Ali:</strong>
+        <p>Assalomu alaykum guruh 👋</p>
+        <span>10:12</span>
+      </div>
+
+      <div class="group-message sent">
+        <strong>Siz:</strong>
+        <p>Va alaykum assalom</p>
+        <span>10:13</span>
+      </div>
+
+    </div>
+
+    <div class="group-input">
+      <input type="text" id="groupMessageInput" placeholder="Xabar yozing...">
+      <button id="groupSendBtn">➤</button>
+    </div>
+
+  </div>
+
+</section>
+
+<script src="/frontend/admin/pages/chat-groups.js"></script>

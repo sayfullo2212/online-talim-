@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const public_controller_1 = require("./public.controller");
+const rateLimit_middleware_1 = require("../../middlewares/rateLimit.middleware");
+const router = (0, express_1.Router)();
+router.use(rateLimit_middleware_1.apiRateLimiter);
+router.get("/stats", public_controller_1.publicStats);
+router.get("/courses", public_controller_1.publicCourses);
+router.get("/courses/:id", public_controller_1.publicCourseDetail);
+router.get("/reports/summary", public_controller_1.publicReportSummary);
+router.get("/cms/:entity", public_controller_1.publicList);
+router.get("/cms/:entity/:id", public_controller_1.publicGetOne);
+exports.default = router;

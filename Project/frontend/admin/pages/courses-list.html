@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Kurslar ro‘yxati</title>
+
+  <!-- Asosiy admin style -->
+  <link rel="stylesheet" href="/frontend/admin/pages/courses-list.css">
+</head>
+
+<body>
+
+<section class="page-container">
+
+  <!-- ===== SAHIFA SARLAVHASI ===== -->
+  <div class="page-header">
+    <h2>📚 Kurslar ro‘yxati</h2>
+    <p>Tizimdagi barcha kurslarni boshqarish va nazorat qilish</p>
+  </div>
+
+  <!-- ===== TOOLBAR ===== -->
+  <div class="toolbar">
+
+    <div class="filters">
+      <input type="text" id="searchCourse" placeholder="🔍 Kurs nomi bo‘yicha qidirish">
+
+      <select id="statusFilter">
+        <option value="">Barcha statuslar</option>
+        <option value="active">Faol</option>
+        <option value="inactive">Faol emas</option>
+      </select>
+
+      <button class="btn primary" id="applyCourseFilter">Filtrlash</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="addCourse">➕ Kurs qo‘shish</button>
+      <button class="btn" id="exportCoursesPdf" type="button">📄 PDF</button>
+      <button class="btn" id="exportCoursesXls" type="button">📊 XLS</button>
+      <button class="btn" id="printCoursesTable" type="button">🖨 Chop</button>
+      <button class="btn danger" id="refreshCourses">🔄 Yangilash</button>
+    </div>
+
+  </div>
+
+  <!-- ===== JADVAL ===== -->
+  <div class="table-section">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Kurs nomi</th>
+          <th>Kategoriya</th>
+          <th>O‘qituvchi</th>
+          <th>Talabalar soni</th>
+          <th>Status</th>
+          <th>Amallar</th>
+        </tr>
+      </thead>
+
+      <tbody id="coursesTable">
+        <!-- JS orqali to‘ldiriladi -->
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- ===============================================
+       YANGI KURS QO‘SHISH MODALI
+================================================ -->
+<div id="addCourseModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>➕ Yangi kurs qo‘shish</h3>
+
+    <label>Kurs nomi:</label>
+    <input type="text" id="newCourseTitle">
+
+    <label>Tavsif:</label>
+    <textarea id="newCourseDescription"></textarea>
+
+    <label>Narx (so‘m):</label>
+    <input type="number" id="newCoursePrice">
+
+    <label>Rasm URL (ixtiyoriy):</label>
+    <input type="text" id="newCourseImageUrl">
+
+    <label>Kategoriya:</label>
+    <input type="text" id="newCourseCategory" placeholder="IT">
+
+    <label>Daraja:</label>
+    <select id="newCourseLevel">
+      <option value="beginner">Boshlang‘ich</option>
+      <option value="intermediate">O‘rta</option>
+      <option value="advanced">Murakkab</option>
+    </select>
+
+    <label>O‘qituvchi (admin uchun):</label>
+    <input type="text" id="newCourseTeacher" placeholder="Ixtiyoriy">
+
+    <div class="modal-actions">
+      <button class="btn success" id="saveCourseBtn">Saqlash</button>
+      <button class="btn danger" onclick="closeCourseModal()">Bekor qilish</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===============================================
+       KURS TAHRIRLASH MODALI
+================================================ -->
+<div id="editCourseModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>✏️ Kursni tahrirlash</h3>
+
+    <label>Kurs nomi:</label>
+    <input type="text" id="editCourseTitle">
+
+    <label>Tavsif:</label>
+    <textarea id="editCourseDescription"></textarea>
+
+    <label>Narx (so‘m):</label>
+    <input type="number" id="editCoursePrice">
+
+    <label>Rasm URL:</label>
+    <input type="text" id="editCourseImageUrl">
+
+    <label>Status:</label>
+    <select id="editCourseStatus">
+      <option value="active">Faol</option>
+      <option value="inactive">Faol emas</option>
+    </select>
+
+    <label>Kategoriya:</label>
+    <input type="text" id="editCourseCategory">
+
+    <label>O‘qituvchi:</label>
+    <input type="text" id="editCourseTeacher">
+
+    <label>Boshlanish sanasi:</label>
+    <input type="date" id="editCourseStart">
+
+    <label>Tugash sanasi:</label>
+    <input type="date" id="editCourseEnd">
+
+    <label>Davomiylik (soat):</label>
+    <input type="number" id="editCourseDuration">
+
+    <label>Daraja:</label>
+    <select id="editCourseLevel">
+      <option value="beginner">Boshlang‘ich</option>
+      <option value="intermediate">O‘rta</option>
+      <option value="advanced">Murakkab</option>
+    </select>
+
+    <div class="modal-actions">
+      <button class="btn success" id="updateCourseBtn">Yangilash</button>
+      <button class="btn danger" onclick="closeEditCourseModal()">Bekor</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===============================================
+       JS FAYLLAR
+================================================ -->
+<script src="/frontend/admin/pages/courses-list.js"></script>
+
+</body>
+</html>
